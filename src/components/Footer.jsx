@@ -1,4 +1,6 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
+import { handleExternalLink } from '../platform'
 import '../styles/components/Footer.css'
 
 function Footer() {
@@ -20,10 +22,19 @@ function Footer() {
 ¿Tienes dudas, sugerencias o encontraste un problema en EcoMap?
 Estamos disponibles para ayudarte.
 
-<a href="mailto:ecomap.proyecto@gmail.com" class="contact-email">
+<a
+  href="mailto:ecomap.proyecto@gmail.com"
+  class="contact-email"
+  onClick={(e) => handleExternalLink(e, 'mailto:ecomap.proyecto@gmail.com')}
+>
     
 <br></br>ecomap.proyecto@gmail.com
 </a>
+          </li>
+          <li>
+            <Link to="/privacy" className="contact-email">
+              Política de privacidad
+            </Link>
           </li>
           </ul>
         </div>

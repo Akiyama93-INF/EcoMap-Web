@@ -1,9 +1,20 @@
-// firebase/notificationService.js — v2 (@capacitor/push-notifications oficial)
+// firebase/notificationService.js — v2 (@capacitor/push-notifications + Tauri local notifications)
 
 import { PushNotifications } from '@capacitor/push-notifications'
 import { Capacitor } from '@capacitor/core'
-import { doc, updateDoc, Timestamp } from 'firebase/firestore'
+import {
+  collection,
+  doc,
+  onSnapshot,
+  query,
+  Timestamp,
+  updateDoc,
+  where,
+} from 'firebase/firestore'
 import { db } from './firebaseInit'
+import { isTauri } from '../platform'
+
+let desktopUnsubscribe = null
 
 async function guardarToken(uid, token) {
   try {
@@ -20,6 +31,10 @@ async function guardarToken(uid, token) {
 const notificationService = {
 
   async inicializar(uid) {
+    if (isTauri()) {
+      return this._inicializarDesktop(uid)
+    }
+
     if (!Capacitor.isNativePlatform()) return null
 
     try {
@@ -56,7 +71,101 @@ const notificationService = {
     }
   },
 
+  async _inicializarDesktop(uid) {
+    this.detenerDesktop()
+    if (!uid) return null
+
+    try {
+      const {
+        isPermissionGranted,
+        requestPermission,
+        sendNotification,
+      } = await import('@tauri-apps/plugin-notification')
+
+      let granted = await isPermissionGranted()
+      if (!granted) {
+        const permission = await requestPermission()
+        granted = permission === 'granted'
+      }
+      if (!granted) return null
+
+      let initialized = false
+      const prevState = new Map()
+      const reportsQuery = query(
+        collection(db, 'reports'),
+        where('userId', '==', uid)
+      )
+
+      desktopUnsubscribe = onSnapshot(
+        reportsQuery,
+        (snapshot) => {
+          if (!initialized) {
+            snapshot.docs.forEach((d) => {
+              const data = d.data()
+              prevState.set(d.id, {
+                confirmationCount: data.confirmationCount ?? 0,
+                status: data.status ?? 'active',
+              })
+            })
+            initialized = true
+            return
+          }
+
+          snapshot.docChanges().forEach((change) => {
+            if (change.type !== 'modified') return
+            const data = change.doc.data()
+            const prev = prevState.get(change.doc.id)
+            const nextCount = data.confirmationCount ?? 0
+            const nextStatus = data.status ?? 'active'
+
+            if (prev) {
+              if (nextCount > prev.confirmationCount) {
+                sendNotification({
+                  title: 'Nueva confirmación en tu reporte',
+                  body: `${data.category ?? 'Reporte'}: ahora tiene ${nextCount} confirmaciones.`,
+                })
+              } else if (
+                nextStatus !== prev.status &&
+                (nextStatus === 'confirmed' || nextStatus === 'resolved')
+              ) {
+                const label = nextStatus === 'resolved' ? 'resuelto' : 'confirmado'
+                sendNotification({
+                  title: 'Actualización de tu reporte',
+                  body: `Tu reporte de ${data.category ?? 'incidencia'} fue marcado como ${label}.`,
+                })
+              }
+            }
+
+            prevState.set(change.doc.id, {
+              confirmationCount: nextCount,
+              status: nextStatus,
+            })
+          })
+        },
+        (err) => {
+          console.warn('[Desktop Notif] Error en suscripción:', err)
+        }
+      )
+
+      return desktopUnsubscribe
+    } catch (err) {
+      console.warn('[Desktop Notif] Error al inicializar:', err)
+      return null
+    }
+  },
+
+  detenerDesktop() {
+    if (desktopUnsubscribe) {
+      desktopUnsubscribe()
+      desktopUnsubscribe = null
+    }
+  },
+
   async limpiarAlLogout(uid) {
+    if (isTauri()) {
+      this.detenerDesktop()
+      return
+    }
     if (!Capacitor.isNativePlatform()) return
     try {
       await PushNotifications.removeAllListeners()

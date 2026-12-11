@@ -11,6 +11,7 @@ import WaterReportFields    from './WaterReportFields'
 import PipelineReportFields from './PipelineReportFields'
 import RoadReportFields     from './RoadReportFields'
 import { useCameraNative }  from '../hooks/useCameraNative'
+import { isTauri }          from '../platform'
 import '../styles/components/ReportForm.css'
 
 function getDistanceMeters(lat1, lng1, lat2, lng2) {
@@ -124,6 +125,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
   const galleryInputRef = useRef(null)
 
   const { takePhoto, pickFromGallery, isNative, error: camError } = useCameraNative()
+  const isDesktop = isTauri()
   const { gpsLoading, gpsError, getPosition } = useFormGeolocation()
 
   const MAX_IMAGE_SIZE      = 5 * 1024 * 1024
@@ -370,6 +372,18 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
                 ✕ Quitar
               </button>
             </div>
+          </div>
+        ) : isDesktop ? (
+          <div className="image-capture-row">
+            <button type="button"
+              className="image-capture-btn image-capture-btn--gallery"
+              onClick={handleGalleryBtn}>
+              🖼 Seleccionar fotografía
+            </button>
+
+            <input ref={galleryInputRef} type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleGalleryInputChange} className="image-input-hidden" aria-hidden="true" />
           </div>
         ) : (
           <div className="image-capture-row">

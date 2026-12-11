@@ -15,14 +15,10 @@ import {
 } from 'firebase/auth'
 import { doc, setDoc, Timestamp } from 'firebase/firestore'
 import { auth, db } from './firebaseInit'
+import { isCapacitorNative, isTauri } from '../platform'
+import { desktopSignInWithGoogle } from '../platform/desktopAuth'
 
 const USERS_COLLECTION = 'users'
-
-// Detecta si la app corre dentro de Capacitor (APK)
-const isCapacitor = () =>
-  typeof window !== 'undefined' &&
-  (window.Capacitor?.isNativePlatform?.() === true ||
-    window.location.protocol === 'capacitor:')
 
 const authService = {
 
@@ -56,9 +52,10 @@ const authService = {
 
   // Login con Google:
   // - En APK: abre el selector nativo de Google sin salir de la app
+  // - En Desktop (Tauri): navegador externo + loopback + PKCE en Rust
   // - En web: abre popup de Firebase
   async loginWithGoogle() {
-    if (isCapacitor()) {
+    if (isCapacitorNative()) {
       try {
         // Importación dinámica para no romper el build web
         const { GoogleAuth } = await import('@codetrix-studio/capacitor-google-auth')
@@ -89,6 +86,23 @@ const authService = {
           return null // usuario canceló el selector
         }
         throw new Error(this._traducirError(error.code) ?? error.message)
+      }
+    }
+
+    if (isTauri()) {
+      try {
+        const result = await desktopSignInWithGoogle()
+        if (!result?.idToken) return null
+
+        const credential = GoogleAuthProvider.credential(result.idToken)
+        const { user } = await signInWithCredential(auth, credential)
+        await this._upsertGoogleUser(user)
+        return user
+      } catch (error) {
+        if (error.code) {
+          throw new Error(this._traducirError(error.code))
+        }
+        throw new Error(error.message || 'No se pudo iniciar sesión con Google.')
       }
     }
 
@@ -146,7 +160,7 @@ const authService = {
   async logout() {
     try {
       // Cerrar sesión también en el plugin nativo si está en APK
-      if (isCapacitor()) {
+      if (isCapacitorNative()) {
         try {
           const { GoogleAuth } = await import('@codetrix-studio/capacitor-google-auth')
           await GoogleAuth.signOut()
