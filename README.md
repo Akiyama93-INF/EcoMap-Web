@@ -53,7 +53,7 @@ Con este lanzamiento, el ecosistema de EcoMap contempla **tres destinos independ
 - 📱 **Android** (`android/`): aplicación nativa con **Capacitor 8**, cámara integrada, notificaciones push y Google Auth nativo.
 - 🖥️ **Windows Desktop** (`src-tauri/`): aplicación nativa ligera con **Rust + Tauri 2 + WebView2**, inicio de sesión con Google mediante navegador externo + **OAuth PKCE (S256)** e intercambio de código sin secretos en cliente, selector de archivos nativo para fotografías, enlaces externos del sistema y notificaciones locales de escritorio.
 
-Consulta la [GitHub Release v4.0.0](https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/v4.0.0) y el [historial de cambios](CHANGELOG.md).
+Consulta la [GitHub Release v4.0.0](https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/V4.0.0) y el [historial de cambios](CHANGELOG.md).
 
 ---
 
