@@ -7,10 +7,10 @@ import SearchBar from './SearchBar'
 import LocationButton from './LocationButton'
 import '../../styles/components/MapControls.css'
 
-function MapControls({ onLocationSelect, onMyLocation, geoLoading, geoError }) {
+function MapControls({ onLocationSelect, onMyLocation, geoLoading, geoError, onSearchFocus }) {
   return (
-    <div className="map-controls">
-      <SearchBar onLocationSelect={onLocationSelect} />
+    <div className="map-controls eco-map-search">
+      <SearchBar onLocationSelect={onLocationSelect} onSearchFocus={onSearchFocus} />
       <LocationButton
         onClick={onMyLocation}
         loading={geoLoading}
@@ -24,6 +24,7 @@ export default MapControls
 
 MapControls.propTypes = {
   onLocationSelect: PropTypes.func,
+  onSearchFocus: PropTypes.func,
   onMyLocation: PropTypes.func,
   geoLoading: PropTypes.bool,
   geoError: PropTypes.string,

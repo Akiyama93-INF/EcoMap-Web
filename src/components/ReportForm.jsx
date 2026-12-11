@@ -319,7 +319,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
               key={cat.id}
               className={`category-option${formData.category === cat.name ? ' selected' : ''}`}
               style={formData.category === cat.name
-                ? { borderColor: cat.color, backgroundColor: cat.color + '15' } : {}}
+                ? { borderColor: cat.color, backgroundColor: `var(--category-${cat.id}-container)` } : {}}
             >
               <input type="radio" name="category" value={cat.name}
                 checked={formData.category === cat.name} onChange={handleCategoryChange} />
@@ -341,7 +341,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
                 <button key={sub.id} type="button"
                   className={`subtype-chip${active ? ' active' : ''}`}
                   style={active ? { borderColor: selectedCat.color,
-                    backgroundColor: selectedCat.color + '18', color: selectedCat.mapColor } : {}}
+                    backgroundColor: `var(--category-${selectedCat.id}-container)`, color: selectedCat.color } : {}}
                   onClick={() => toggleSubtype(sub.id)}>
                   {sub.icon} {sub.label}
                 </button>
@@ -363,7 +363,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
           onChange={handleChange}
           placeholder="Describe la situación con al menos 10 caracteres..." rows={4} />
         <small className="desc-counter"
-          style={{ color: formData.description.trim().length < 10 ? '#e74c3c' : '#27ae60' }}>
+          style={{ color: formData.description.trim().length < 10 ? 'var(--danger-color)' : 'var(--primary-color)' }}>
           {formData.description.trim().length} / 10 caracteres mínimo
         </small>
       </div>

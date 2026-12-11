@@ -1,8 +1,8 @@
 .mapview-container {
   position: relative;
   width: 100%;
-  height: calc(100vh - 64px);
-  min-height: 500px;
+  height: 100%;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -66,7 +66,7 @@
 
 @media (max-width: 768px) {
   .mapview-container {
-    min-height: 300px;
+    min-height: 0;
   }
 
   .map-info {
@@ -134,7 +134,7 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  background-color: var(--marker-color, #7f8c8d);
+  background-color: var(--marker-color, var(--category-unknown-marker));
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   box-shadow: 0 2px 8px rgba(0,0,0,0.28);
@@ -151,7 +151,7 @@
 .cat-marker-tail {
   width: 2px;
   height: 6px;
-  background-color: var(--marker-color, #7f8c8d);
+  background-color: var(--marker-color, var(--category-unknown-marker));
   border-radius: 0 0 2px 2px;
 }
 
@@ -233,7 +233,7 @@
   margin-top: 0.5rem;
   padding: 0.4rem;
   background-color: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
   border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 500;
@@ -244,7 +244,7 @@
 }
 
 .popup-details-btn:hover {
-  background-color: var(--primary-color-dark, #27ae60);
+  background-color: var(--primary-color-dark);
   transform: none;
   box-shadow: none;
 }
@@ -273,7 +273,7 @@
 
 .popup-confirm-btn:hover:not(:disabled) {
   background-color: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
   transform: none;
   box-shadow: none;
 }
@@ -319,15 +319,16 @@
   bottom: 60px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 600;
-  background-color: rgba(231, 76, 60, 0.92);
-  color: white;
+  z-index: var(--map-panel-layer);
+  background-color: var(--error-bg);
+  color: var(--danger-color);
   padding: 0.5rem 1.25rem;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   pointer-events: none;
-  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  text-align: center;
   animation: fadeIn 0.2s ease-in-out;
 }
 /* ── Modo oscuro del mapa (OSM + filtro CSS) ─────────────────────────────
@@ -344,13 +345,6 @@
   filter: invert(100%) hue-rotate(180deg) brightness(0.9) saturate(0.75) contrast(0.9);
 }
 
-/* Asegurar que el filtro solo toque las imágenes de tiles,
-   no los marcadores SVG ni los popups que están en panes superiores */
-.leaflet-tile-pane .tiles-dark img,
-.tiles-dark img.leaflet-tile {
-  filter: invert(100%) hue-rotate(180deg) brightness(0.9) saturate(0.75) contrast(0.9);
-}
-
 /* Re-invertir los marcadores para que mantengan sus colores originales
    cuando el modo oscuro está activo — aplica a todos los iconos div */
 [data-theme="dark"] .leaflet-marker-pane .cat-marker,
@@ -358,3 +352,10 @@
 [data-theme="dark"] .leaflet-shadow-pane img {
   filter: none;
 }
+
+/* Scroll long popups within the map area left above the sheet/search controls. */
+.leaflet-popup-content { max-height: max(48px, min(24rem, calc(var(--map-visible-height, 480px) - var(--map-popup-reserve, 176px)))); overflow-y: auto; overscroll-behavior: contain; }
+
+.leaflet-popup a.leaflet-popup-close-button { width: var(--touch-target); height: var(--touch-target); line-height: var(--touch-target); font-size: 20px; }
+.popup-compact-header { padding-inline-end: var(--space-8); }
+.popup-category-badge { flex-shrink: 1; flex-wrap: wrap; max-width: calc(100% - 32px); }

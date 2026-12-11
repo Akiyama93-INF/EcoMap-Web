@@ -4,8 +4,8 @@
 .insa-mapview-container {
   position: relative;
   width: 100%;
-  height: calc(100vh - 64px);
-  min-height: 500px;
+  height: 100%;
+  min-height: 0;
   overflow: hidden;
   background-color: #d4cfc7; /* color neutro mientras carga la imagen */
   border-radius: var(--border-radius);
@@ -26,12 +26,12 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  z-index: 500;
+  z-index: var(--map-overlay-layer);
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background-color: rgba(46, 204, 113, 0.92);
-  color: #fff;
+  background-color: var(--primary-color);
+  color: var(--on-primary);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.35rem 0.75rem;
@@ -53,7 +53,7 @@
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 500;
+  z-index: var(--map-overlay-layer);
   background-color: rgba(0, 0, 0, 0.55);
   color: #fff;
   font-size: 0.78rem;
@@ -91,15 +91,15 @@
   color: var(--text-color);
   border: 1px solid var(--border-color);
   font-size: 1.1rem;
-  width: 32px;
-  height: 32px;
-  line-height: 32px;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  line-height: var(--touch-target);
   transition: background-color 0.15s;
 }
 
 .insa-mapview .leaflet-control-zoom a:hover {
   background-color: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 /* ── Marcadores (heredados de MapView.css — deben coexistir) ──────────────── */
@@ -111,8 +111,8 @@
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .insa-mapview-container {
-    height: 55vh;
-    min-height: 320px;
+    height: 100%;
+    min-height: 0;
   }
 
   .insa-map-hint {
@@ -124,8 +124,8 @@
 
 @media (max-width: 768px) {
   .insa-mapview-container {
-    height: 50vh;
-    min-height: 260px;
+    height: 100%;
+    min-height: 0;
   }
 
   .insa-map-label {
@@ -139,3 +139,7 @@
     display: none; /* en móvil ocupa espacio valioso */
   }
 }
+
+.home[data-compact-height="true"] .insa-mapview .leaflet-control-zoom { display: flex; }
+.home[data-compact-height="true"] .insa-mapview .leaflet-control-zoom a:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.home[data-compact-height="true"] .insa-mapview .leaflet-control-zoom a:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }

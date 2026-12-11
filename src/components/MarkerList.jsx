@@ -1,3 +1,4 @@
+import { surfaceTint } from "../utils/surfaceTint"
 // MarkerList — v3.4.1
 // Añadido:
 //   - Estado selectedId: al presionar un item, se aplica la clase
@@ -55,7 +56,7 @@ function Highlight({ text, query }) {
   )
 }
 
-function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChange, onMarkerSelect }) {
+function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChange, onMarkerSelect, compact = false }) {
   const { category: activeFilter, status, sortBy, search: searchQuery } = filters
   const setActiveFilter = (category) => onFiltersChange({ ...filters, category })
   const setSortBy = (sortBy) => onFiltersChange({ ...filters, sortBy })
@@ -64,18 +65,23 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
   // ID del item que acaba de ser seleccionado (para el glow temporal)
   const [selectedId,    setSelectedId]    = useState(null)
   const inputRef = useRef(null)
+  const selectionTimer = useRef(null)
+  useEffect(() => () => clearTimeout(selectionTimer.current), [])
 
   useEffect(() => {
     const handler = (e) => {
       if (
         e.key === '/' &&
+        !inputRef.current?.closest('[inert]') &&
         document.activeElement.tagName !== 'INPUT' &&
         document.activeElement.tagName !== 'TEXTAREA'
       ) {
         e.preventDefault()
+        const details = inputRef.current?.closest('details')
+        if (details) details.open = true
         inputRef.current?.focus()
       }
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && inputRef.current?.contains(document.activeElement)) {
         setSearchQuery('')
         inputRef.current?.blur()
       }
@@ -106,7 +112,8 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
   const handleItemClick = useCallback((marker) => {
     setSelectedId(marker.id)
     onMarkerSelect?.(marker)
-    setTimeout(() => setSelectedId(null), 1500)
+    clearTimeout(selectionTimer.current)
+    selectionTimer.current = setTimeout(() => setSelectedId(null), 1500)
   }, [onMarkerSelect])
 
   return (
@@ -123,6 +130,8 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
           </span>
         </h3>
 
+        <details className="marker-filter-options" open={compact ? undefined : true}>
+          <summary>Filtros y búsqueda <span>{activeFilter !== 'all' || status !== 'all' || isSearching ? '· activos' : ''}</span></summary>
         <div className={`ml-search-wrapper${searchFocused ? ' ml-search-wrapper--focused' : ''}`}>
           <svg className="ml-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
@@ -160,6 +169,7 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
         <div className="marker-filter" role="group" aria-label="Categoría del reporte">
           <button
             className={`filter-btn${activeFilter === 'all' ? ' active' : ''}`}
+            aria-pressed={activeFilter === 'all'}
             onClick={() => setActiveFilter('all')}
           >
             Todos
@@ -171,7 +181,9 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
             <button
               key={cat.id}
               className={`filter-btn${activeFilter === cat.id ? ' active' : ''}`}
-              style={activeFilter === cat.id ? { backgroundColor: cat.color, borderColor: cat.color } : {}}
+              aria-pressed={activeFilter === cat.id}
+              aria-label={cat.name}
+              style={activeFilter === cat.id ? { backgroundColor: `var(--category-${cat.id}-container)`, borderColor: cat.color, color: cat.color } : {}}
               onClick={() => setActiveFilter(cat.id)}
               title={cat.name}
             >
@@ -185,17 +197,20 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
           <span className="marker-sort-label">Ordenar:</span>
           <button
             className={`sort-btn${sortBy === 'fecha' ? ' active' : ''}`}
+            aria-pressed={sortBy === 'fecha'}
             onClick={() => setSortBy('fecha')}
           >
             Más reciente
           </button>
           <button
             className={`sort-btn${sortBy === 'confirmaciones' ? ' active' : ''}`}
+            aria-pressed={sortBy === 'confirmaciones'}
             onClick={() => setSortBy('confirmaciones')}
           >
             Confirmaciones
           </button>
         </div>
+        </details>
       </div>
 
       {filtered.length === 0 ? (
@@ -220,7 +235,7 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
         <ul>
           {filtered.map((marker) => {
             const cat   = getCategoryByName(marker.category)
-            const color = cat?.color ?? '#7f8c8d'
+            const color = cat?.color ?? 'var(--category-unknown)'
             const icon  = cat?.icon  ?? '📍'
             const confirmCount = marker.confirmationCount ?? marker.confirmations?.length ?? 0
             const q = searchQuery.trim()
@@ -256,7 +271,7 @@ function MarkerList({ markers = [], visibleMarkers = [], filters, onFiltersChang
                 <div className="marker-item-body" role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleItemClick(marker) } }} aria-label={`Ver ${marker.category} en el mapa`} onClick={() => handleItemClick(marker)}>
                   {marker.imageUrl && <img className="marker-item-photo" src={marker.imageUrl} alt="Fotografía del reporte" loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} />}
                   <div className="marker-item-header">
-                    <span className="marker-item-badge" style={{ backgroundColor: color + '22', color }}>
+                    <span className="marker-item-badge" style={{ backgroundColor: surfaceTint(color, 14, `var(--category-${cat?.id ?? "unknown"}-container, var(--surface-container))`), color }}>
                       {icon} <Highlight text={marker.category} query={q} />
                     </span>
                     <div className="marker-item-right">
@@ -329,6 +344,7 @@ const validateCallback = (props, name) => typeof props[name] === 'function' ? nu
 const validateOptionalString = (props, name) => props[name] == null || typeof props[name] === 'string' ? null : new Error(`${name} debe ser texto`)
 Highlight.propTypes = { text: validateOptionalString, query: validateOptionalString }
 MarkerList.propTypes = {
+  compact: (props, name) => props[name] == null || typeof props[name] === 'boolean' ? null : new Error('compact debe ser booleano'),
   markers: validateArray,
   visibleMarkers: validateArray,
   filters: (props, name) => ['category', 'status', 'sortBy', 'search'].every((key) => typeof props[name]?.[key] === 'string') ? null : new Error('Filtros inválidos'),

@@ -1,18 +1,12 @@
 /* PipelineReportFields.css — nuevo en Fase 4 (Tubería dañada) */
 
 .pipeline-fields {
-  background-color: #ecfeff;
-  border: 1.5px solid #06B6D4;
-  border-left: 4px solid #06B6D4;
+  background-color: var(--category-tuberia_danada-container);
+  border: 1.5px solid var(--category-tuberia_danada);
+  border-left: 4px solid var(--category-tuberia_danada);
   border-radius: var(--border-radius);
   padding: 1rem;
   margin-bottom: 1.25rem;
-}
-
-[data-theme="dark"] .pipeline-fields {
-  background-color: #021f26;
-  border-color: #0891B2;
-  border-left-color: #0891B2;
 }
 
 .pipeline-fields-header {
@@ -31,23 +25,15 @@
 .pipeline-fields-title {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #164e63;
+  color: var(--category-tuberia_danada);
   margin: 0;
-}
-
-[data-theme="dark"] .pipeline-fields-title {
-  color: #67E8F9;
 }
 
 .pipeline-fields-subtitle {
   font-size: 0.78rem;
-  color: #0e7490;
+  color: var(--category-tuberia_danada);
   margin: 0.1rem 0 0;
   line-height: 1.4;
-}
-
-[data-theme="dark"] .pipeline-fields-subtitle {
-  color: #22D3EE;
 }
 
 .pipeline-field-group {
@@ -85,8 +71,8 @@
 
 .pipeline-field-group select:focus {
   outline: none;
-  border-color: #06B6D4;
-  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+  border-color: var(--category-tuberia_danada);
+  box-shadow: var(--focus-halo);
 }
 
 /* Severidad con colores semánticos */
@@ -117,52 +103,33 @@
   padding: 0;
   border: none;
   box-shadow: none;
-  accent-color: #06B6D4;
+  accent-color: var(--category-tuberia_danada);
 }
 
 .pipeline-severity-option:hover {
-  background-color: #cffafe;
-  border-color: #06B6D4;
-}
-
-[data-theme="dark"] .pipeline-severity-option:hover {
-  background-color: #042f3a;
+  background-color: var(--category-tuberia_danada-container);
+  border-color: var(--category-tuberia_danada);
 }
 
 .pipeline-severity-option.selected.pipeline-severity-leve {
-  border-color: #22c55e;
-  background-color: #dcfce7;
-  color: #14532d;
+  border-color: var(--primary-color);
+  background-color: var(--success-bg);
+  color: var(--primary-color);
   font-weight: 600;
 }
 
 .pipeline-severity-option.selected.pipeline-severity-moderado {
-  border-color: #f59e0b;
-  background-color: #fef3c7;
-  color: #78350f;
+  border-color: var(--warning-color);
+  background-color: var(--warning-bg);
+  color: var(--warning-text);
   font-weight: 600;
 }
 
 .pipeline-severity-option.selected.pipeline-severity-grave {
-  border-color: #ef4444;
-  background-color: #fee2e2;
-  color: #7f1d1d;
+  border-color: var(--danger-color);
+  background-color: var(--error-bg);
+  color: var(--danger-color);
   font-weight: 600;
-}
-
-[data-theme="dark"] .pipeline-severity-option.selected.pipeline-severity-leve {
-  background-color: #052e16;
-  color: #86efac;
-}
-
-[data-theme="dark"] .pipeline-severity-option.selected.pipeline-severity-moderado {
-  background-color: #1f1a0a;
-  color: #fcd34d;
-}
-
-[data-theme="dark"] .pipeline-severity-option.selected.pipeline-severity-grave {
-  background-color: #2a0a0a;
-  color: #fca5a5;
 }
 
 .pipeline-checkbox-group {
@@ -187,7 +154,7 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  accent-color: #06B6D4;
+  accent-color: var(--category-tuberia_danada);
   cursor: pointer;
   margin: 0;
   padding: 0;

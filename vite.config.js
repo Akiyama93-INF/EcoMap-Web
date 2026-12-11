@@ -6,8 +6,25 @@ import react from '@vitejs/plugin-react'
 const isTauri = Boolean(process.env.TAURI_ENV_PLATFORM)
 const tauriDebug = Boolean(process.env.TAURI_ENV_DEBUG)
 
+const rollupOutput = {
+  // SDK boundaries give stable caches without changing initialization/auth logic.
+  manualChunks(id) {
+    const path = id.replaceAll('\\', '/')
+    // Keep Firebase's public re-export entry points with their SDK implementation.
+    // Putting those entry points in core would create a core <-> service cycle.
+    const service = path.match(/\/node_modules\/(?:@firebase|firebase)\/(firestore|auth|storage)\//)?.[1]
+    if (service) return `firebase-${service}`
+    if (path.includes('/node_modules/@firebase/') || path.includes('/node_modules/firebase/')) return 'firebase-core'
+  },
+}
+
 const webConfig = {
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: rollupOutput,
+    },
+  },
   server: {
     port: 5173,
     open: true,
@@ -30,6 +47,9 @@ const tauriConfig = {
     target: 'chrome105',
     minify: tauriDebug ? false : 'esbuild',
     sourcemap: tauriDebug,
+    rollupOptions: {
+      output: rollupOutput,
+    },
   },
 }
 

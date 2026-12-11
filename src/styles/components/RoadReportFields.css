@@ -1,18 +1,12 @@
 /* RoadReportFields.css — nuevo en Fase 4 (Obstrucción vial) */
 
 .road-fields {
-  background-color: #fef2f2;
-  border: 1.5px solid #EF4444;
-  border-left: 4px solid #EF4444;
+  background-color: var(--category-obstruccion_vial-container);
+  border: 1.5px solid var(--category-obstruccion_vial);
+  border-left: 4px solid var(--category-obstruccion_vial);
   border-radius: var(--border-radius);
   padding: 1rem;
   margin-bottom: 1.25rem;
-}
-
-[data-theme="dark"] .road-fields {
-  background-color: #1f0a0a;
-  border-color: #DC2626;
-  border-left-color: #DC2626;
 }
 
 .road-fields-header {
@@ -31,23 +25,15 @@
 .road-fields-title {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #7f1d1d;
+  color: var(--category-obstruccion_vial);
   margin: 0;
-}
-
-[data-theme="dark"] .road-fields-title {
-  color: #FCA5A5;
 }
 
 .road-fields-subtitle {
   font-size: 0.78rem;
-  color: #b91c1c;
+  color: var(--category-obstruccion_vial);
   margin: 0.1rem 0 0;
   line-height: 1.4;
-}
-
-[data-theme="dark"] .road-fields-subtitle {
-  color: #F87171;
 }
 
 .road-field-group {
@@ -99,28 +85,19 @@
   padding: 0;
   border: none;
   box-shadow: none;
-  accent-color: #EF4444;
+  accent-color: var(--category-obstruccion_vial);
 }
 
 .road-option:hover {
-  background-color: #fee2e2;
-  border-color: #EF4444;
-}
-
-[data-theme="dark"] .road-option:hover {
-  background-color: #2a0a0a;
+  background-color: var(--category-obstruccion_vial-container);
+  border-color: var(--category-obstruccion_vial);
 }
 
 .road-option.selected {
-  border-color: #EF4444;
-  background-color: #fee2e2;
-  color: #7f1d1d;
+  border-color: var(--category-obstruccion_vial);
+  background-color: var(--category-obstruccion_vial-container);
+  color: var(--category-obstruccion_vial);
   font-weight: 600;
-}
-
-[data-theme="dark"] .road-option.selected {
-  background-color: #2a0a0a;
-  color: #FCA5A5;
 }
 
 /* Tamaño con ancho visual creciente */
@@ -150,7 +127,7 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  accent-color: #EF4444;
+  accent-color: var(--category-obstruccion_vial);
   cursor: pointer;
   margin: 0;
   padding: 0;

@@ -1,3 +1,4 @@
+import { surfaceTint } from "../utils/surfaceTint"
 import PropTypes from 'prop-types'
 // INSAMapView — Mapa interno del Instituto Nacional de Santa Ana (INSA)
 //
@@ -26,6 +27,7 @@ import {
   useMapEvents,
 } from 'react-leaflet'
 import L from 'leaflet'
+import MapViewport from './map/MapViewport'
 import { getCategoryByName, CATEGORIES } from '../utils/categories'
 import '../styles/components/INSAMapView.css'
 
@@ -56,8 +58,8 @@ function createCategoryIcon(color, symbol) {
 }
 
 const CATEGORY_ICONS = Object.fromEntries(Object.values(CATEGORIES).map((cat) => [cat.id, createCategoryIcon(cat.mapColor || cat.color, cat.icon)]))
-const DEFAULT_ICON = createCategoryIcon('#7f8c8d', '📍')
-const CLICKED_ICON = createCategoryIcon('#3498db', '📍')
+const DEFAULT_ICON = createCategoryIcon('var(--category-unknown)', '📍')
+const CLICKED_ICON = createCategoryIcon('var(--location-color)', '📍')
 
 function getIconForMarker(marker) {
   const cat = getCategoryByName(marker.category)
@@ -95,7 +97,9 @@ function MarkerOpener({ markerId, markerRefs }) {
   useEffect(() => {
     if (!markerId) return
     const inst = markerRefs.current[markerId]
-    if (inst) setTimeout(() => inst.openPopup(), 700)
+    if (!inst) return
+    const timer = setTimeout(() => inst.openPopup(), 700)
+    return () => clearTimeout(timer)
   }, [markerId, markerRefs, map])
   return null
 }
@@ -120,7 +124,7 @@ function FlyTo({ position, zoom = 1 }) {
 
 // ── Popup enriquecido (misma lógica que ReportPopupLeaflet en MapView) ────────
 function INSAPopup({ marker, cat, currentUserId, onConfirmReport }) {
-  const color = cat?.color ?? '#7f8c8d'
+  const color = cat?.color ?? 'var(--category-unknown)'
 
   const [localCount, setLocalCount] = useState(marker.confirmationCount ?? 0)
   const [confirmed,  setConfirmed]  = useState(false)
@@ -160,7 +164,7 @@ function INSAPopup({ marker, cat, currentUserId, onConfirmReport }) {
 
   return (
     <div className="popup-content">
-      <div className="popup-category-badge" style={{ backgroundColor: color }}>
+      <div className="popup-category-badge" style={{ backgroundColor: surfaceTint(color, 14, `var(--category-${cat?.id ?? "unknown"}-container, var(--surface-container))`), color }}>
         <span>{cat?.icon ?? '📍'}</span>
         <span>{marker.category}</span>
       </div>
@@ -228,29 +232,14 @@ function INSAMapView({
 }) {
   const [clickedLocation, setClickedLocation] = useState(null)
   const markerRefs = useRef({})
-  const mapRef     = useRef(null)
-
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map) return
-    const observer = new ResizeObserver(() => map.invalidateSize({ animate: false }))
-    observer.observe(map.getContainer())
-    return () => observer.disconnect()
-  }, [])
 
 
   useEffect(() => {
     if (!showReportForm) setClickedLocation(null)
   }, [showReportForm])
 
-  // Invalidar tamaño cuando el sidebar abre/cierra (igual que MapView)
-  useEffect(() => {
-    if (mapRef.current) {
-      setTimeout(() => mapRef.current.invalidateSize(), 300)
-    }
-  }, [showReportForm])
-
   const handlePlaноClick = useCallback((loc) => {
+    if (!onMarkerPlace) return
     // Rechazar clics fuera del plano
     if (
       loc.lat < 0 || loc.lat > IMG_H ||
@@ -274,7 +263,6 @@ function INSAMapView({
         maxZoom={MAX_Z}
         className="insa-mapview"
         zoomControl={true}
-        ref={mapRef}
         maxBounds={BOUNDS}
         maxBoundsViscosity={0.85}
       >
@@ -286,6 +274,7 @@ function INSAMapView({
           zIndex={1}
         />
 
+        <MapViewport />
         <PlanoBounds />
         <PlaноClickHandler onPlaноClick={handlePlaноClick} />
         <FlyTo position={flyTarget} zoom={1} />
@@ -319,7 +308,7 @@ function INSAMapView({
               icon={getIconForMarker(marker)}
               ref={(r) => { if (r) markerRefs.current[marker.id] = r }}
             >
-              <Popup minWidth={230}>
+              <Popup minWidth={230} autoPanPaddingTopLeft={[12, 120]} autoPanPaddingBottomRight={[12, 12]}>
                 <INSAPopup
                   marker={marker}
                   cat={cat}

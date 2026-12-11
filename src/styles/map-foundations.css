@@ -1,0 +1,63 @@
+/* Shared map surfaces and layer contract, used by Home and BottomSheet. */
+:root {
+  --map-control-gap: var(--space-3);
+  --map-control-inset: var(--space-3);
+  --map-search-max-width: 28rem;
+  --map-panel-width: 22rem;
+  --map-sheet-max-height: calc(var(--eco-viewport-height) * .7);
+  --map-overlay-layer: 500;
+  --map-search-layer: 700;
+  --nav-layer: 1000;
+  --modal-layer: 2000;
+  --welcome-layer: 2100;
+  --top-bar-height: calc(65px + var(--eco-safe-top));
+  --bottom-nav-height: calc(60px + var(--eco-safe-bottom));
+  --map-panel-layer: 600;
+}
+.eco-map-shell { position: relative; isolation: isolate; min-width: 0; min-height: 0; }
+.eco-map-search {
+  position: absolute;
+  inset-block-start: max(var(--map-control-inset), var(--eco-safe-top));
+  inset-inline-start: max(var(--map-control-inset), var(--eco-safe-left));
+  inset-inline-end: max(var(--map-control-inset), var(--eco-safe-right));
+  max-width: var(--map-search-max-width);
+  z-index: var(--map-overlay-layer);
+}
+.eco-map-floating-controls {
+  position: absolute;
+  inset-inline-end: max(var(--map-control-inset), var(--eco-safe-right));
+  inset-block-start: calc(var(--touch-target) + var(--map-control-inset) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--map-control-gap);
+  z-index: var(--map-overlay-layer);
+}
+.eco-map-floating-controls > button { min-width: var(--touch-target); min-height: var(--touch-target); }
+.eco-map-panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-height: var(--map-sheet-max-height);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--space-4);
+  padding-bottom: max(var(--space-4), var(--eco-safe-bottom));
+  background: var(--surface);
+  color: var(--text-color);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--elevation-2);
+  z-index: var(--map-panel-layer);
+}
+@media (min-width: 1025px) {
+  .eco-map-panel {
+    inset-block: var(--map-control-inset);
+    inset-inline-start: var(--map-control-inset);
+    inset-inline-end: auto;
+    width: min(var(--map-panel-width), calc(100% - var(--map-control-inset) * 2));
+    max-height: none;
+    border-radius: var(--radius-xl);
+  }
+}
+
+@media (max-width: 768px) { :root { --top-bar-height: calc(53px + var(--eco-safe-top)); } }

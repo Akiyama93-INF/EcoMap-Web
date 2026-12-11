@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import useAuth from '../hooks/useAuth'
+import useDocumentLayout from '../hooks/useDocumentLayout'
 import ProfileOverview from '../components/ProfileOverview'
 import Loading from '../components/Loading'
 import cloudinaryService from '../firebase/cloudinaryService'
@@ -100,6 +101,7 @@ function ProfileAccount({ user }) {
 ProfileAccount.propTypes = { user: PropTypes.object.isRequired }
 
 export default function Profile() {
+  useDocumentLayout('workspace')
   const { user, loading } = useAuth()
   if (loading) return <Loading message="Cargando tu cuenta…" />
   if (!user) return <div className="workspace account-page"><section className="surface account-guest"><span className="workspace-kicker">TU CUENTA</span><h1>Tu actividad, en un solo lugar</h1><p>Inicia sesión para consultar tus reportes y administrar tu perfil.</p><Link className="ui-button" to="/login">Iniciar sesión</Link><Link className="text-button" to="/nacional">Volver al mapa</Link></section></div>
