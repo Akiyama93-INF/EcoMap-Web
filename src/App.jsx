@@ -9,7 +9,7 @@ import { auth } from './firebase/firebaseInit'
 import notificationService from './firebase/notificationService'
 
 import Navbar            from './components/Navbar'
-import Footer            from './components/Footer'
+import Footer, { CompactFooter } from './components/Footer'
 import WelcomeModal      from './components/WelcomeModal'
 import Loading           from './components/Loading'
 import ScrollToTopButton from './components/ScrollToTopButton'
@@ -63,7 +63,7 @@ function AppContent() {
         </Suspense>
       </main>
 
-      <Footer compact={isMapRoute} />
+      {isMapRoute ? <CompactFooter /> : <Footer />}
       <ScrollToTopButton />
     </div>
   )
