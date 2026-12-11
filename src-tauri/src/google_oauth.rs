@@ -12,7 +12,10 @@ use tauri_plugin_opener::OpenerExt;
 use url::Url;
 
 const GOOGLE_AUTH_URL: &str = "https://accounts.google.com/o/oauth2/v2/auth";
-const GOOGLE_TOKEN_URL: &str = "https://oauth2.googleapis.com/token";
+const DEFAULT_OAUTH_EXCHANGE_URL: &str =
+    "https://ecomapwebproyect.netlify.app/.netlify/functions/google-oauth-exchange";
+const ECOMAP_CLIENT_HEADER: &str = "X-EcoMap-Client";
+const ECOMAP_CLIENT_HEADER_VALUE: &str = "desktop";
 const OAUTH_TIMEOUT_SECS: u64 = 180;
 
 #[derive(Debug, Serialize)]
@@ -21,11 +24,19 @@ pub struct GoogleAuthResult {
     pub id_token: String,
 }
 
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct OAuthExchangeRequest<'a> {
+    code: &'a str,
+    code_verifier: &'a str,
+    redirect_uri: &'a str,
+}
+
 #[derive(Debug, Deserialize)]
-struct GoogleTokenResponse {
+#[serde(rename_all = "camelCase")]
+struct OAuthExchangeResponse {
     id_token: Option<String>,
     error: Option<String>,
-    error_description: Option<String>,
 }
 
 fn read_config_var(runtime_key: &str, build_value: Option<&'static str>) -> Option<String> {
@@ -205,8 +216,42 @@ fn wait_for_oauth_code(listener: TcpListener, expected_state: String) -> Result<
     }
 }
 
+fn validate_exchange_url(raw: &str) -> Result<Url, String> {
+    let url = Url::parse(raw.trim())
+        .map_err(|e| format!("URL de intercambio OAuth inválida: {e}"))?;
+
+    match url.scheme() {
+        "https" => {
+            if matches!(url.host_str(), None | Some("")) {
+                return Err("La URL de intercambio OAuth debe incluir un host válido.".to_string());
+            }
+            Ok(url)
+        }
+        "http" => {
+            if matches!(url.host_str(), Some("127.0.0.1" | "localhost")) {
+                Ok(url)
+            } else {
+                Err("Solo se permite HTTP en localhost/127.0.0.1 para pruebas locales.".to_string())
+            }
+        }
+        _ => Err("La URL de intercambio OAuth debe usar HTTPS.".to_string()),
+    }
+}
+
+fn resolve_exchange_url() -> Result<Url, String> {
+    let raw = read_config_var(
+        "ECOMAP_OAUTH_EXCHANGE_URL",
+        option_env!("ECOMAP_OAUTH_EXCHANGE_URL"),
+    )
+    .unwrap_or_else(|| DEFAULT_OAUTH_EXCHANGE_URL.to_string());
+
+    validate_exchange_url(&raw)
+}
+
 #[tauri::command]
 pub async fn google_oauth_sign_in(app: tauri::AppHandle) -> Result<GoogleAuthResult, String> {
+    // El Client ID de escritorio es un identificador público (RFC 8252);
+    // el client_secret permanece exclusivamente en la Netlify Function del servidor.
     let client_id = read_config_var(
         "ECOMAP_GOOGLE_DESKTOP_CLIENT_ID",
         option_env!("ECOMAP_GOOGLE_DESKTOP_CLIENT_ID"),
@@ -216,12 +261,7 @@ pub async fn google_oauth_sign_in(app: tauri::AppHandle) -> Result<GoogleAuthRes
             .to_string()
     })?;
 
-    // En apps de escritorio (RFC 8252 / Google "Desktop app"), el client_secret no es
-    // realmente confidencial; la seguridad del flujo depende de loopback + PKCE (S256) + state.
-    let client_secret = read_config_var(
-        "ECOMAP_GOOGLE_DESKTOP_CLIENT_SECRET",
-        option_env!("ECOMAP_GOOGLE_DESKTOP_CLIENT_SECRET"),
-    );
+    let exchange_url = resolve_exchange_url()?;
 
     let listener = TcpListener::bind("127.0.0.1:0")
         .map_err(|e| format!("No se pudo abrir el puerto local OAuth: {e}"))?;
@@ -257,16 +297,11 @@ pub async fn google_oauth_sign_in(app: tauri::AppHandle) -> Result<GoogleAuthRes
         .await
         .map_err(|e| format!("Error interno esperando respuesta de Google: {e}"))??;
 
-    let mut form_params: Vec<(&str, &str)> = vec![
-        ("code", code.as_str()),
-        ("client_id", client_id.as_str()),
-        ("redirect_uri", redirect_uri.as_str()),
-        ("grant_type", "authorization_code"),
-        ("code_verifier", code_verifier.as_str()),
-    ];
-    if let Some(ref secret) = client_secret {
-        form_params.push(("client_secret", secret.as_str()));
-    }
+    let exchange_payload = OAuthExchangeRequest {
+        code: code.as_str(),
+        code_verifier: code_verifier.as_str(),
+        redirect_uri: redirect_uri.as_str(),
+    };
 
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(20))
@@ -274,30 +309,32 @@ pub async fn google_oauth_sign_in(app: tauri::AppHandle) -> Result<GoogleAuthRes
         .map_err(|e| format!("Error creando cliente HTTP OAuth: {e}"))?;
 
     let response = client
-        .post(GOOGLE_TOKEN_URL)
-        .form(&form_params)
+        .post(exchange_url)
+        .header(ECOMAP_CLIENT_HEADER, ECOMAP_CLIENT_HEADER_VALUE)
+        .header(
+            reqwest::header::USER_AGENT,
+            concat!("EcoMap-Desktop/", env!("CARGO_PKG_VERSION")),
+        )
+        .json(&exchange_payload)
         .send()
         .await
-        .map_err(|e| format!("No se pudo conectar con Google OAuth: {e}"))?;
+        .map_err(|e| format!("No se pudo conectar con el servicio de autenticación: {e}"))?;
 
     let status = response.status();
-    let payload: GoogleTokenResponse = response
+    let payload: OAuthExchangeResponse = response
         .json()
         .await
-        .map_err(|e| format!("Respuesta inválida de Google OAuth: {e}"))?;
+        .map_err(|e| format!("Respuesta inválida del servicio de autenticación: {e}"))?;
 
     if !status.is_success() {
-        let detail = payload
-            .error_description
-            .or(payload.error)
-            .unwrap_or_else(|| format!("HTTP {status}"));
-        return Err(format!("Google rechazó el intercambio de token: {detail}"));
+        let detail = payload.error.unwrap_or_else(|| format!("HTTP {status}"));
+        return Err(format!("No se pudo completar el intercambio OAuth: {detail}"));
     }
 
     let id_token = payload
         .id_token
         .filter(|t| !t.is_empty())
-        .ok_or_else(|| "Google no devolvió un id_token válido.".to_string())?;
+        .ok_or_else(|| "El servicio de autenticación no devolvió un id_token válido.".to_string())?;
 
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.unminimize();
@@ -347,5 +384,44 @@ mod tests {
     fn callback_parser_rejects_missing_code() {
         let result = parse_callback_request("/callback?state=ok_state", "ok_state");
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn exchange_url_accepts_https_production_url() {
+        let url = validate_exchange_url(DEFAULT_OAUTH_EXCHANGE_URL).unwrap();
+        assert_eq!(url.scheme(), "https");
+        assert_eq!(url.host_str(), Some("ecomapwebproyect.netlify.app"));
+    }
+
+    #[test]
+    fn exchange_url_accepts_loopback_http_for_local_dev() {
+        assert!(validate_exchange_url("http://127.0.0.1:8888/.netlify/functions/google-oauth-exchange").is_ok());
+        assert!(validate_exchange_url("http://localhost:8888/.netlify/functions/google-oauth-exchange").is_ok());
+    }
+
+    #[test]
+    fn exchange_url_rejects_remote_http_and_invalid_schemes() {
+        assert!(validate_exchange_url("http://ecomapwebproyect.netlify.app/.netlify/functions/google-oauth-exchange").is_err());
+        assert!(validate_exchange_url("ftp://ecomapwebproyect.netlify.app/exchange").is_err());
+        assert!(validate_exchange_url("javascript:alert(1)").is_err());
+        assert!(validate_exchange_url("not-a-url").is_err());
+    }
+
+    #[test]
+    fn exchange_request_serializes_camel_case_without_secret() {
+        let req = OAuthExchangeRequest {
+            code: "4/0A-auth-code",
+            code_verifier: "verifier_123",
+            redirect_uri: "http://127.0.0.1:54321/callback",
+        };
+        let value = serde_json::to_value(&req).unwrap();
+        assert_eq!(value.get("code").and_then(|v| v.as_str()), Some("4/0A-auth-code"));
+        assert_eq!(value.get("codeVerifier").and_then(|v| v.as_str()), Some("verifier_123"));
+        assert_eq!(
+            value.get("redirectUri").and_then(|v| v.as_str()),
+            Some("http://127.0.0.1:54321/callback")
+        );
+        assert!(value.get("clientSecret").is_none());
+        assert!(value.get("client_secret").is_none());
     }
 }
