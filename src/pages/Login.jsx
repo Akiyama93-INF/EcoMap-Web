@@ -117,6 +117,10 @@ function Login() {
         <p className="auth-link">
           ¿No tienes cuenta? <Link to="/register">Registrarse</Link>
         </p>
+
+        <p className="auth-privacy-link">
+          <Link to="/privacy">Política de privacidad</Link>
+        </p>
       </div>
     </div>
   )

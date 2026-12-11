@@ -149,3 +149,20 @@
   align-items: center;
   justify-content: center;
 }
+
+.auth-privacy-link {
+  text-align: center;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+
+.auth-privacy-link a {
+  color: var(--text-light);
+  text-decoration: underline;
+  transition: var(--transition);
+}
+
+.auth-privacy-link a:hover {
+  color: var(--primary-color);
+}

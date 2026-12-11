@@ -163,6 +163,10 @@ function Register() {
         <p className="auth-link">
           ¿Ya tienes cuenta? <Link to="/login">Iniciar sesión</Link>
         </p>
+
+        <p className="auth-privacy-link">
+          <Link to="/privacy">Política de privacidad</Link>
+        </p>
       </div>
     </div>
   )
