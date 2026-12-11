@@ -1,3 +1,4 @@
+import { surfaceTint } from "../utils/surfaceTint"
 import PropTypes from 'prop-types'
 // MapView — Fase 3
 // Añadido sobre Fase 2:
@@ -19,6 +20,7 @@ import {
   Circle, useMap, useMapEvents,
 } from 'react-leaflet'
 import L from 'leaflet'
+import MapViewport from './map/MapViewport'
 import useGeolocation from '../hooks/useGeolocation'
 import useTheme from '../hooks/useTheme'
 import MapControls from './map/MapControls'
@@ -55,8 +57,8 @@ function createCategoryIcon(color, symbol) {
 }
 
 const CATEGORY_ICONS = Object.fromEntries(Object.values(CATEGORIES).map((cat) => [cat.id, createCategoryIcon(cat.mapColor || cat.color, cat.icon)]))
-const DEFAULT_ICON  = createCategoryIcon('#7f8c8d', '📍')
-const CLICKED_ICON  = createCategoryIcon('#3498db', '📍')
+const DEFAULT_ICON  = createCategoryIcon('var(--category-unknown)', '📍')
+const CLICKED_ICON  = createCategoryIcon('var(--location-color)', '📍')
 
 function getIconForMarker(marker) {
   const cat = getCategoryByName(marker.category)
@@ -100,7 +102,9 @@ function MarkerOpener({ markerId, markerRefs }) {
   useEffect(() => {
     if (!markerId) return
     const inst = markerRefs.current[markerId]
-    if (inst) setTimeout(() => inst.openPopup(), 700)
+    if (!inst) return
+    const timer = setTimeout(() => inst.openPopup(), 700)
+    return () => clearTimeout(timer)
   }, [markerId, markerRefs, map])
   return null
 }
@@ -108,6 +112,7 @@ function MarkerOpener({ markerId, markerRefs }) {
 function MapView({
   scope = 'nacional',
   onMarkerPlace,
+  onSearchFocus,
   markers,
   flyTarget,
   selectedMarkerId,
@@ -135,15 +140,6 @@ function MapView({
   } = useGeolocation()
 
   const markerRefs = useRef({})
-  const mapRef     = useRef(null)
-
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map) return
-    const observer = new ResizeObserver(() => map.invalidateSize({ animate: false }))
-    observer.observe(map.getContainer())
-    return () => observer.disconnect()
-  }, [])
 
 
   // Sincronizar pin azul con externalLocation (viene de Home.selectedLocation)
@@ -161,16 +157,8 @@ function MapView({
     }
   }, [showReportForm])
 
-  // invalidar tamaño del mapa cuando el sidebar abre/cierra
-  useEffect(() => {
-    if (mapRef.current) {
-      setTimeout(() => {
-        mapRef.current.invalidateSize()
-      }, 300)
-    }
-  }, [showReportForm])
-
   const handleMapClick = useCallback((loc) => {
+    if (!onMarkerPlace) return
     setClickedLocation(loc)
     if (onMarkerPlace) onMarkerPlace(loc)
   }, [onMarkerPlace])
@@ -194,6 +182,7 @@ function MapView({
     <div className="mapview-container">
       <MapControls
         onLocationSelect={handleSearchSelect}
+        onSearchFocus={onSearchFocus}
         onMyLocation={getCurrentPosition}
         geoLoading={geoLoading}
         geoError={geoError}
@@ -211,7 +200,6 @@ function MapView({
         zoom={scope === 'insa' ? 15 : 9}
         className="mapview"
         zoomControl={false}
-        ref={mapRef}
       >
         {/* key fuerza remount del TileLayer al cambiar tema.
             crossOrigin="anonymous" es necesario en WebView de Android
@@ -228,6 +216,7 @@ function MapView({
           keepBuffer={2}
         />
 
+        <MapViewport />
         <MapBounds onOutOfBounds={handleOutOfBounds} />
         <MapFlyTo position={activeFlyTarget} zoom={14} />
         <MapClickHandler onMapClick={handleMapClick} />
@@ -260,8 +249,8 @@ function MapView({
                   center={[displayPos.lat, displayPos.lng]}
                   radius={circleRadiusM}
                   pathOptions={{
-                    color:       cat?.color ?? '#7f8c8d',
-                    fillColor:   cat?.color ?? '#7f8c8d',
+                    color:       cat?.color ?? 'var(--category-unknown)',
+                    fillColor:   cat?.color ?? 'var(--category-unknown)',
                     fillOpacity: 0.07,
                     weight:      1.5,
                     dashArray:   '5 5',
@@ -274,7 +263,7 @@ function MapView({
                 icon={getIconForMarker(marker)}
                 ref={(r) => { if (r) markerRefs.current[marker.id] = r }}
               >
-                <Popup minWidth={230}>
+                <Popup minWidth={230} autoPanPaddingTopLeft={[12, 120]} autoPanPaddingBottomRight={[12, 12]}>
                   <ReportPopupLeaflet
                     marker={marker}
                     cat={cat}
@@ -288,13 +277,12 @@ function MapView({
         })}
       </MapContainer>
 
-
     </div>
   )
 }
 
 function ReportPopupLeaflet({ marker, cat, currentUserId, onConfirmReport }) {
-  const color = cat?.color ?? '#7f8c8d'
+  const color = cat?.color ?? 'var(--category-unknown)'
 
   const [localCount, setLocalCount]   = useState(marker.confirmationCount ?? 0)
   const [confirmed,  setConfirmed]    = useState(false)
@@ -336,7 +324,7 @@ function ReportPopupLeaflet({ marker, cat, currentUserId, onConfirmReport }) {
     <div className="popup-content popup-content--compact">
       {/* Encabezado: icono + categoría + imagen thumbnail */}
       <div className="popup-compact-header">
-        <div className="popup-category-badge" style={{ backgroundColor: color }}>
+        <div className="popup-category-badge" style={{ backgroundColor: surfaceTint(color, 14, `var(--category-${cat?.id ?? "unknown"}-container, var(--surface-container))`), color }}>
           <span>{cat?.icon ?? '📍'}</span>
           <span>{marker.category}</span>
         </div>
@@ -403,6 +391,7 @@ MarkerOpener.propTypes = {
 MapView.propTypes = {
   scope: PropTypes.oneOf(['nacional', 'insa']),
   onMarkerPlace: PropTypes.func,
+  onSearchFocus: PropTypes.func,
   markers: PropTypes.arrayOf(PropTypes.object),
   flyTarget: PropTypes.shape({ lat: PropTypes.number, lng: PropTypes.number }),
   selectedMarkerId: PropTypes.string,

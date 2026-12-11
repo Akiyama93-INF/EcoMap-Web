@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  z-index: var(--welcome-layer);
   padding: 1rem;
   animation: wm-fade-in 0.3s ease;
 }
@@ -28,7 +28,9 @@
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
   width: 100%;
   max-width: 480px;
-  overflow: hidden;
+  overflow-y: auto;
+  max-height: calc(var(--eco-viewport-height) - max(16px, var(--eco-safe-top)) - max(16px, var(--eco-safe-bottom)));
+  overscroll-behavior: contain;
   animation: wm-slide-up 0.35s ease;
 }
 
@@ -47,7 +49,7 @@
 /* Encabezado verde */
 
 .wm-header {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  background: var(--primary-color);
   padding: 1.5rem 1.75rem;
   display: flex;
   align-items: center;
@@ -61,14 +63,14 @@
 }
 
 .wm-title {
-  color: #ffffff;
+  color: var(--on-primary);
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0 0 0.2rem;
 }
 
 .wm-subtitle {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-primary);
   font-size: 0.85rem;
   margin: 0;
 }
@@ -163,7 +165,7 @@
   text-align: center;
   padding: 0.75rem;
   background: var(--primary-color);
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 700;
   font-size: 0.95rem;
   border-radius: var(--border-radius);
@@ -174,7 +176,7 @@
 .wm-btn-register:hover {
   opacity: 0.88;
   text-decoration: none;
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .wm-btn-explore {

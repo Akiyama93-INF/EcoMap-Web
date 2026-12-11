@@ -1,0 +1,59 @@
+/* Primitivas de baja especificidad: cada componente conserva su distribución. */
+:where(button, input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]), select) {
+  min-height: var(--touch-target);
+}
+:where(button) { min-width: var(--touch-target); }
+:where(input, textarea, select) { accent-color: var(--primary-color); }
+:where(textarea) { min-height: 6rem; }
+:where(.navbar-link, .navbar-btn, .wm-btn-register, .wm-btn-explore, .nf-btn, .explore-scopes a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+}
+:where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+/* Mantener el foco incluso en componentes que eliminan outline en :focus. */
+.app-container :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.app-container .marker-item-body:focus-visible { outline-offset: -3px; }
+:where(input, textarea, select):disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+button:disabled:hover { transform: none; box-shadow: none; }
+button:active:not(:disabled) { opacity: .9; }
+:where(input, textarea, select)[aria-invalid="true"] { border-color: var(--danger-color); }
+
+.form-group { margin-bottom: var(--space-5); }
+.form-group label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 500;
+  color: var(--text-color);
+}
+.form-group :is(input, textarea, select) { font-size: var(--text-md); }
+.submit-btn {
+  padding: var(--space-3);
+  background: var(--primary-color);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+.submit-btn:hover:not(:disabled) { background: var(--primary-color-dark); }
+.auth-card .submit-btn { width: 100%; margin-bottom: var(--space-4); }
+
+/* Respeta las preferencias del dispositivo, incluyendo los pulsos existentes. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

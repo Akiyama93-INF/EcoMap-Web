@@ -1,0 +1,55 @@
+/* Presentation only: category identifiers, business rules and stored data stay unchanged. */
+:root {
+  --category-unknown: #56655b;
+  --category-unknown-marker: #56655b;
+  --location-color: #2d5da1;
+  --category-on-solid: #ffffff;
+  --category-basurero_clandestino: #a13d34;
+  --category-basurero_clandestino-marker: #a13d34;
+  --category-basurero_clandestino-container: #fcebe7;
+  --category-punto_ecologico: #28674f;
+  --category-punto_ecologico-marker: #28674f;
+  --category-punto_ecologico-container: #e0efe5;
+  --category-incidente_ambiental: #805a12;
+  --category-incidente_ambiental-marker: #805a12;
+  --category-incidente_ambiental-container: #fff2d5;
+  --category-rio_contaminado: #75428b;
+  --category-rio_contaminado-marker: #75428b;
+  --category-rio_contaminado-container: #f4e9fa;
+  --category-poste_luz: #86501b;
+  --category-poste_luz-marker: #86501b;
+  --category-poste_luz-container: #ffecd8;
+  --category-chorro_publico: #2d5da1;
+  --category-chorro_publico-marker: #2d5da1;
+  --category-chorro_publico-container: #e9f0ff;
+  --category-tuberia_danada: #096c78;
+  --category-tuberia_danada-marker: #096c78;
+  --category-tuberia_danada-container: #dff3f5;
+  --category-obstruccion_vial: #9a4521;
+  --category-obstruccion_vial-marker: #9a4521;
+  --category-obstruccion_vial-container: #ffebe0;
+  --category-basura_botada: #a13d34;
+  --category-basura_botada-marker: #a13d34;
+  --category-basura_botada-container: #fcebe7;
+}
+[data-theme="dark"] {
+  --category-unknown: #b1beb3;
+  --category-basurero_clandestino: #ffb4a8;
+  --category-basurero_clandestino-container: #492b25;
+  --category-punto_ecologico: #9bd5b0;
+  --category-punto_ecologico-container: #243d2e;
+  --category-incidente_ambiental: #edcb83;
+  --category-incidente_ambiental-container: #3d311d;
+  --category-rio_contaminado: #d9b5ec;
+  --category-rio_contaminado-container: #3e2b49;
+  --category-poste_luz: #f0bf85;
+  --category-poste_luz-container: #402e1c;
+  --category-chorro_publico: #accaff;
+  --category-chorro_publico-container: #25354f;
+  --category-tuberia_danada: #91d6df;
+  --category-tuberia_danada-container: #1c3940;
+  --category-obstruccion_vial: #ffb997;
+  --category-obstruccion_vial-container: #472d21;
+  --category-basura_botada: #ffb4a8;
+  --category-basura_botada-container: #492b25;
+}

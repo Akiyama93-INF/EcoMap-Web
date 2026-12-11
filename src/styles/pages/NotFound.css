@@ -68,7 +68,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--primary-color) 20%, transparent);
+  background: var(--primary-alpha-20);
   animation: nf-pulse 2s ease-out infinite;
 }
 
@@ -82,7 +82,7 @@
   width: 56px;
   height: 70px;
   animation: nf-float 3s ease-in-out infinite;
-  filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--primary-color) 30%, transparent));
+  filter: drop-shadow(0 4px 8px var(--primary-alpha-30));
 }
 
 @keyframes nf-float {
@@ -168,7 +168,7 @@
 
 .nf-btn--primary {
   background-color: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .nf-btn--secondary {

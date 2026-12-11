@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permisos mínimos de la ventana principal de EcoMap. Los orígenes remotos (Firebase, Cloudinary, OSM) no tienen acceso IPC.",
+  "windows": ["main"],
+  "permissions": [
+    "core:app:default",
+    "core:event:default",
+    "core:window:default",
+    "opener:default",
+    "notification:default"
+  ]
+}

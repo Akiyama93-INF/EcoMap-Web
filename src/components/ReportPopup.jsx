@@ -1,3 +1,4 @@
+import { surfaceTint } from "../utils/surfaceTint"
 import PropTypes from 'prop-types'
 // ReportPopup — v3.4.0
 // Cambios vs v3.3:
@@ -13,9 +14,9 @@ import { firestoreService } from '../firebase/firestoreService'
 import '../styles/components/ReportPopup.css'
 
 const STATUS_CONFIG = {
-  pending:   { label: 'Pendiente',  color: '#f39c12', bg: '#fef9e7', border: '#f39c12' },
-  confirmed: { label: 'Confirmado', color: '#27ae60', bg: '#e8f8f0', border: '#27ae60' },
-  resolved:  { label: 'Resuelto',   color: '#2980b9', bg: '#eaf4fb', border: '#2980b9' },
+  pending:   { label: 'Pendiente',  color: 'var(--warning-text)', bg: 'var(--warning-bg)', border: 'var(--warning-color)' },
+  confirmed: { label: 'Confirmado', color: 'var(--primary-color)', bg: 'var(--success-bg)', border: 'var(--primary-color)' },
+  resolved:  { label: 'Resuelto',   color: 'var(--info-text)', bg: 'var(--info-bg)', border: 'var(--info-border)' },
 }
 
 function getStatus(report) {
@@ -121,7 +122,7 @@ function ComentarioItem({ comentario, currentUserId, reportId, color }) {
 
   return (
     <div className="rp-comment">
-      <div className="rp-comment-avatar" style={{ backgroundColor: color + 'cc' }}>
+      <div className="rp-comment-avatar" style={{ backgroundColor: surfaceTint(color, 80, color) }}>
         {comentario.photoURL
           ? <img src={comentario.photoURL} alt={comentario.userName} className="rp-comment-avatar-img" />
           : inicial
@@ -188,7 +189,7 @@ function RespaldoBar({ hasImage, confirmCount }) {
 function ReportPopup({ report, onClose, currentUserId, currentUser, onUpdateStatus, embedded = false }) {
 
   const cat    = getCategoryByName(report.category)
-  const color  = cat?.color ?? '#7f8c8d'
+  const color  = cat?.color ?? 'var(--category-unknown)'
   const status = getStatus(report)
   const isOwner = currentUserId && currentUserId === report.userId
 
@@ -293,7 +294,7 @@ function ReportPopup({ report, onClose, currentUserId, currentUser, onUpdateStat
         {embedded && <button className="rp-back" onClick={onClose}>← Volver a los reportes</button>}
 
         {/* Encabezado */}
-        <div className="rp-header" style={{ backgroundColor: color }}>
+        <div className="rp-header" style={{ backgroundColor: cat?.mapColor ?? 'var(--category-unknown-marker)' }}>
           <div className="rp-header-content">
             <span className="rp-icon">{cat?.icon ?? '📍'}</span>
             <div>
@@ -402,7 +403,7 @@ function ReportPopup({ report, onClose, currentUserId, currentUser, onUpdateStat
               <h4>{cat?.id === 'punto_ecologico' ? 'Materiales aceptados' : 'Detalles del problema'}</h4>
               <div className="rp-subtypes">
                 {subtypeLabels.map((s) => (
-                  <span key={s.id} className="rp-subtype-chip" style={{ borderColor: color, color: cat.mapColor }}>
+                  <span key={s.id} className="rp-subtype-chip" style={{ borderColor: color, color: cat.color }}>
                     {s.icon} {s.label}
                   </span>
                 ))}
@@ -442,7 +443,7 @@ function ReportPopup({ report, onClose, currentUserId, currentUser, onUpdateStat
               <span className="rp-meta-label">Categoría</span>
               <span
                 className="rp-meta-badge"
-                style={{ backgroundColor: color + '22', color }}
+                style={{ backgroundColor: surfaceTint(color, 14, `var(--category-${cat?.id ?? "unknown"}-container, var(--surface-container))`), color }}
               >
                 {cat?.icon} {report.category}
               </span>
@@ -469,7 +470,7 @@ function ReportPopup({ report, onClose, currentUserId, currentUser, onUpdateStat
                     comentario={c}
                     currentUserId={currentUserId}
                     reportId={report.id}
-                    color={color}
+                    color={cat?.mapColor ?? 'var(--category-unknown-marker)'}
                   />
                 ))}
 
@@ -493,7 +494,7 @@ function ReportPopup({ report, onClose, currentUserId, currentUser, onUpdateStat
                   {errorEnvio && <p className="rp-comment-error">{errorEnvio}</p>}
                   <span
                     className="rp-comment-counter"
-                    style={{ color: textoNuevo.length >= 480 ? 'var(--text-danger, #e74c3c)' : 'var(--text-muted)' }}
+                    style={{ color: textoNuevo.length >= 480 ? 'var(--text-danger)' : 'var(--text-muted)' }}
                   >
                     {textoNuevo.length}/500
                   </span>
@@ -502,7 +503,7 @@ function ReportPopup({ report, onClose, currentUserId, currentUser, onUpdateStat
                   className="rp-comment-submit"
                   onClick={handleEnviarComentario}
                   disabled={enviando || textoNuevo.trim().length < 3}
-                  style={{ backgroundColor: color, borderColor: color }}
+                  style={{ backgroundColor: cat?.mapColor ?? 'var(--category-unknown-marker)', borderColor: color }}
                 >
                   {enviando ? 'Enviando...' : 'Comentar'}
                 </button>

@@ -4,14 +4,7 @@
 // En browser usa el input file estándar con capture="environment".
 
 import { useState } from 'react'
-
-// Capacitor está disponible globalmente cuando corre en la APK
-function isNative() {
-  return (
-    typeof window !== 'undefined' &&
-    window.Capacitor?.isNativePlatform?.() === true
-  )
-}
+import { isCapacitorNative } from '../platform'
 
 export function useCameraNative() {
   const [error, setError] = useState(null)
@@ -30,7 +23,7 @@ export function useCameraNative() {
 
   async function takePhoto() {
     setError(null)
-    if (!isNative()) return null // en browser el input file maneja esto
+    if (!isCapacitorNative()) return null // en browser el input file maneja esto
 
     try {
       const { Camera, CameraSource, CameraResultType } = await import('@capacitor/camera')
@@ -49,7 +42,7 @@ export function useCameraNative() {
 
   async function pickFromGallery() {
     setError(null)
-    if (!isNative()) return null
+    if (!isCapacitorNative()) return null
 
     try {
       const { Camera, CameraSource, CameraResultType } = await import('@capacitor/camera')
@@ -65,5 +58,5 @@ export function useCameraNative() {
     }
   }
 
-  return { takePhoto, pickFromGallery, isNative: isNative(), error }
+  return { takePhoto, pickFromGallery, isNative: isCapacitorNative(), error }
 }

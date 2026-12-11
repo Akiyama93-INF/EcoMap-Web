@@ -1,75 +1,135 @@
 <div align="center">
-  <img src="docs/assets/ecomap-banner.png" alt="EcoMap — Juntos por un El Salvador más limpio. Banner de presentación." width="100%" />
-  <h1>EcoMap</h1>
-  <p>Reportes ciudadanos para cuidar el entorno de El Salvador.</p>
-<p>
-  <a href="https://ecomapwebproyect.netlify.app">
-    <img src="https://img.shields.io/badge/ABRIR-ECOMAP-168B47?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir EcoMap">
-  </a>
-  <a href="https://github.com/Akiyama93-INF/EcoMap-Web/releases">
-    <img src="https://img.shields.io/badge/GITHUB-RELEASES-238636?style=for-the-badge&logo=github&logoColor=white" alt="Releases">
-  </a>
-  <a href="https://github.com/Akiyama93-INF/EcoMap-Web/releases">
-    <img src="https://img.shields.io/badge/DESCARGAR-ANDROID_APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android APK">
-  </a>
-  <a href="CHANGELOG.md">
-    <img src="https://img.shields.io/badge/HISTORIAL-CAMBIOS-64748B?style=for-the-badge&logo=git&logoColor=white" alt="Historial de cambios">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/LICENCIA-MIT-007EC6?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="Licencia MIT">
-  </a>
-</p>
+  <img src="docs/assets/ecomap-4.0-banner.svg" alt="EcoMap 4.0.0 — Plataforma ciudadana de mapeo ambiental e infraestructura con Web, Android y Windows Desktop en Rust y Tauri 2." width="100%" />
+
+  <h1>EcoMap 4.0.0</h1>
+  <p><strong>Mapeo ciudadano para cuidar el entorno de El Salvador — ahora en Web, Android y Windows Desktop nativo.</strong></p>
+
+  <p>
+    <a href="https://ecomapwebproyect.netlify.app">
+      <img src="https://img.shields.io/badge/ABRIR-ECOMAP_WEB-168B47?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir EcoMap Web" />
+    </a>
+    <a href="https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/v4.0.0">
+      <img src="https://img.shields.io/badge/RELEASE-v4.0.0-238636?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Release v4.0.0" />
+    </a>
+    <a href="#descarga-de-ecomap-desktop">
+      <img src="https://img.shields.io/badge/DESCARGAR-WINDOWS_x64-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar Windows Desktop" />
+    </a>
+    <a href="https://github.com/Akiyama93-INF/EcoMap-Web/releases">
+      <img src="https://img.shields.io/badge/ANDROID-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android APK" />
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/LICENCIA-MIT-007EC6?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="Licencia MIT" />
+    </a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Version-4.0.0-168B47?style=flat-square" alt="Versión 4.0.0" />
+    <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+    <img src="https://img.shields.io/badge/Tauri_2-24C8D8?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2" />
+    <img src="https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 18" />
+    <img src="https://img.shields.io/badge/Android-Capacitor_8-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android Capacitor 8" />
+    <img src="https://img.shields.io/badge/Material_3-Expressive-6750A4?style=flat-square&logo=materialdesign&logoColor=white" alt="Material 3 Expressive" />
+    <a href="https://github.com/Akiyama93-INF/EcoMap-Web/actions/workflows/ci.yml">
+      <img src="https://github.com/Akiyama93-INF/EcoMap-Web/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" />
+    </a>
+  </p>
 </div>
 
-[![CI](https://github.com/Akiyama93-INF/EcoMap-Web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akiyama93-INF/EcoMap-Web/actions/workflows/ci.yml)
-
-**Web y repositorio: v3.5.6 · Android: v3.5.5.** Esta actualización de mantenimiento prepara la colaboración y las comprobaciones automatizadas. Consulta el [historial de cambios](CHANGELOG.md).
-
-EcoMap permite **ubicar, documentar y dar seguimiento a problemas ambientales y de infraestructura**. Combina un mapa nacional con un plano independiente del **Instituto Nacional de Santa Ana (INSA)**, reportes con fotografías, confirmaciones comunitarias y estadísticas.
+EcoMap permite **ubicar, documentar y dar seguimiento a problemas ambientales y de infraestructura** en tiempo real. Combina un mapa nacional de El Salvador con un plano independiente del **Instituto Nacional de Santa Ana (INSA)**, reportes con fotografías, confirmaciones comunitarias y estadísticas exportables.
 
 Se puede explorar sin cuenta. Para crear reportes, confirmar problemas o comentar, se necesita iniciar sesión.
+
+[Novedades 4.0.0](#-ecomap-400--now-available) · [Descarga Desktop](#descarga-de-ecomap-desktop) · [Plataformas](#plataformas-disponibles) · [Tecnologías](#tecnologías-utilizadas) · [Características](#características-principales) · [Instalación](#instalación-y-ejecución) · [Desarrollo](#desarrollo-y-contribución) · [Créditos y licencia](#créditos-y-licencia)
+
+---
+
+## 🚀 EcoMap 4.0.0 — NOW AVAILABLE
+
+> **Una nueva generación de EcoMap:** la plataforma evoluciona con la llegada de **EcoMap Desktop 4.0.0**, una aplicación nativa para **Windows** desarrollada con **Rust** y **Tauri 2**, junto con la renovación visual **Material 3 Expressive** y la página pública de [Política de privacidad](src/pages/Privacy.jsx).
+
+Con este lanzamiento, el ecosistema de EcoMap contempla **tres destinos independientes** compartiendo el mismo backend en tiempo real:
+
+- 🌐 **Web** (`https://ecomapwebproyect.netlify.app`): aplicación progresiva desplegada en Netlify, con [Netlify Functions](netlify/functions/google-oauth-exchange.js) para soporte de autenticación segura.
+- 📱 **Android** (`android/`): aplicación nativa con **Capacitor 8**, cámara integrada, notificaciones push y Google Auth nativo.
+- 🖥️ **Windows Desktop** (`src-tauri/`): aplicación nativa ligera con **Rust + Tauri 2 + WebView2**, inicio de sesión con Google mediante navegador externo + **OAuth PKCE (S256)** e intercambio de código sin secretos en cliente, selector de archivos nativo para fotografías, enlaces externos del sistema y notificaciones locales de escritorio.
+
+Consulta la [GitHub Release v4.0.0](https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/v4.0.0) y el [historial de cambios](CHANGELOG.md).
+
+---
+
+## Descarga de EcoMap Desktop
+
+Los instaladores oficiales para **Windows (64 bits / x64)** están disponibles en la [Release v4.0.0](https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/v4.0.0):
+
+| Instalador | Formato | Uso recomendado | Enlace directo |
+| --- | --- | --- | --- |
+| `EcoMap_4.0.0_x64-setup.exe` | **NSIS Setup** | Instalación rápida por usuario actual (sin permisos de administrador requeridos). | [Descargar `.exe`](https://github.com/Akiyama93-INF/EcoMap-Web/releases/download/v4.0.0/EcoMap_4.0.0_x64-setup.exe) |
+| `EcoMap_4.0.0_x64_es-ES.msi` | **Windows Installer (MSI)** | Instalación estándar de Windows en español o despliegue en equipos administrados. | [Descargar `.msi`](https://github.com/Akiyama93-INF/EcoMap-Web/releases/download/v4.0.0/EcoMap_4.0.0_x64_es-ES.msi) |
+
+- **Requisitos de ejecución en Windows:** Windows 10 u 11 (x64) y **Microsoft Edge WebView2 Runtime** (preinstalado en Windows 11; el instalador incluye el bootstrapper automático si hiciera falta).
+- **Instaladores sin firma digital comercial en esta versión:** si Windows SmartScreen muestra una advertencia al abrir un instalador descargado por primera vez, verifica siempre que provenga de la [Release oficial en GitHub](https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/v4.0.0).
+
+---
+
+## Plataformas disponibles
+
+| Plataforma | Versión | Tecnología base | Particularidades |
+| --- | --- | --- | --- |
+| **Web** | `4.0.0` | React 18 · Vite 4 · Netlify | Despliegue continuo en Netlify, popup de Google Auth y ruta pública `/privacy`. |
+| **Windows Desktop** | `4.0.0` | Rust · Tauri 2 · WebView2 | Ventana nativa, instancia única, estado de ventana persistente, Google OAuth loopback + PKCE vía Netlify Function, notificaciones de escritorio y selector de archivos para fotos. |
+| **Android** | `3.5.5` | Capacitor 8 | Conserva el proyecto nativo en [`android/`](android/) con cámara nativa, Google Auth nativo y notificaciones push FCM. |
+
+---
+
+## Tecnologías utilizadas
+
+| Capa | Herramientas |
+| --- | --- |
+| **Interfaz y diseño** | React 18, React Router DOM 6, sistema de diseño **Material 3 Expressive** (tokens, superficies, temas claro/oscuro) |
+| **Backend nativo (Desktop)** | **Rust**, **Tauri 2**, `reqwest` (TLS nativo con `rustls`), `sha2` / `base64` / `rand` para PKCE y `state`, plugins `opener`, `notification`, `single-instance` y `window-state` |
+| **Proxy OAuth serverless** | **Netlify Functions** (`netlify/functions/google-oauth-exchange.js`, Node `fetch` nativo sin dependencias externas) |
+| **Mapas y geocodificación** | Leaflet, React Leaflet, OpenStreetMap (`CRS.EPSG3857` nacional y `CRS.Simple` para el plano INSA), Nominatim |
+| **Autenticación, datos e imágenes** | Firebase Authentication, Cloud Firestore (persistencia offline en IndexedDB) y Cloudinary |
+| **Móvil nativo** | Capacitor 8 (`@capacitor/camera`, `@capacitor/push-notifications`, `@codetrix-studio/capacitor-google-auth`) |
+| **Calidad y compilación** | Vite 4, ESLint, pruebas unitarias con `node:test` y pruebas Rust con `cargo test` |
+
+El mapa nacional utiliza tiles de OpenStreetMap; el tema oscuro se adapta mediante estilos sobre esa capa.
+
+---
+
+## Características principales
+
+| Área | Qué permite hacer |
+| --- | --- |
+| **Mapa nacional** | Explorar reportes en El Salvador, buscar lugares con Nominatim y centrar el mapa en la ubicación del dispositivo. |
+| **Campus INSA** | Consultar y reportar sobre el plano institucional con Leaflet `CRS.Simple`, sin mezclar coordenadas con el mapa nacional. |
+| **Reportes** | Elegir categoría y subtipos, describir el problema, ubicarlo y adjuntar una fotografía JPG, PNG o WebP de hasta 5 MB. |
+| **Comunidad** | Confirmar reportes de otras personas, comentar y compartir enlaces por WhatsApp. |
+| **Desktop y móvil** | En escritorio: panel lateral ajustable y ventana nativa con estado persistente; en móvil: bottom sheet adaptativo y navegación inferior. |
+| **Estadísticas** | Filtrar por ámbito y periodo (30, 90, 365 días o histórico), consultar evolución y descargar la selección en CSV. |
+| **Perfil** | Editar nombre y foto, consultar contribuciones y buscar o filtrar el historial propio. |
+| **Autenticación** | Correo/contraseña o Google Auth adaptado a cada destino (popup en Web, nativo en Android, navegador externo + PKCE + proxy en Desktop). |
+| **Privacidad** | Página pública `/privacy` sin requerir sesión y enlaces visibles desde el pie de página, registro e inicio de sesión. |
+
+### Capturas de la aplicación Web
 
 ![Mapa nacional de EcoMap con reportes reales en Santa Ana y lista lateral en escritorio](docs/screenshots/national-desktop.jpg)
 
 *Mapa nacional en la web publicada, centrado en Santa Ana. Captura real del 24 de octubre de 2026. Datos cartográficos: © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).*
 
-**React 18 · Vite · Leaflet · Firebase · Cloudinary · Capacitor 8**
-
-[Capturas](#capturas) · [Funciones](#funciones) · [Instalación](#instalación) · [Comprobaciones](#comprobaciones) · [Despliegue](#despliegue) · [Android](#android) · [Documentación](#documentación) · [Contribuir](#contribuir) · [Licencia](#licencia-y-código-abierto)
-
-## Capturas
-
-Todas las imágenes se tomaron directamente de [la aplicación publicada](https://ecomapwebproyect.netlify.app) el **24 de octubre de 2026**. Muestran datos y controles reales, sin montajes ni cuentas de demostración. Las cifras pueden cambiar con la actividad de la comunidad.
-
 <details>
-<summary><strong>Detalle de un reporte junto al mapa</strong></summary>
+<summary><strong>Ver más capturas reales (detalle lateral, estadísticas, plano INSA y móvil)</strong></summary>
 
+#### Detalle de un reporte junto al mapa
 ![Detalle lateral de un reporte real de poste de luz dañado, con el mapa visible](docs/screenshots/report-detail-desktop.jpg)
 
-El panel de escritorio permite leer el reporte y consultar su estado sin perder el contexto del mapa. Su ancho es ajustable.
-
-</details>
-
-<details>
-<summary><strong>Estadísticas y seguimiento</strong></summary>
-
+#### Estadísticas y seguimiento
 ![Estadísticas reales de EcoMap con filtros, evolución temporal y seguimiento de estados](docs/screenshots/statistics-desktop.jpg)
 
-El panel reúne periodos, ámbitos, evolución temporal y estados actuales. La selección se puede descargar como CSV.
-
-</details>
-
-<details>
-<summary><strong>Plano del campus INSA</strong></summary>
-
+#### Plano del campus INSA
 ![Plano del campus INSA con sus marcadores y lista independiente de reportes](docs/screenshots/insa-desktop.jpg)
 
-El campus utiliza coordenadas del plano y reportes propios; sus posiciones no se mezclan con las coordenadas GPS del mapa nacional.
-
-</details>
-
-### En teléfono
-
+#### Vista en teléfono (navegador 390 × 844 px)
 <table>
   <tr>
     <th align="center">Acceso a EcoMap</th>
@@ -81,78 +141,46 @@ El campus utiliza coordenadas del plano y reportes propios; sus posiciones no se
   </tr>
 </table>
 
-Las vistas móviles son capturas del navegador con un área de **390 × 844 px**. No son capturas del APK. Las de escritorio utilizan un área de **1600 × 1000 px**; la imagen de estadísticas captura la página completa.
+</details>
 
-## Funciones
+### Categorías y seguimiento comunitario
 
-| Área | Qué permite hacer |
-| --- | --- |
-| Mapa nacional | Explorar reportes en El Salvador, buscar lugares y centrar el mapa en la ubicación del dispositivo. |
-| Campus INSA | Consultar y reportar sobre el plano institucional con Leaflet `CRS.Simple`. |
-| Reportes | Elegir categoría y subtipos, describir el problema, ubicarlo y adjuntar una foto JPG, PNG o WebP de hasta 5 MB. |
-| Comunidad | Confirmar reportes de otras personas, comentar y compartir enlaces por WhatsApp. |
-| Escritorio | Consultar detalles en un panel lateral, ajustar su ancho y ampliar el mapa. |
-| Móvil | Alternar el espacio dedicado a mapa y lista, con navegación inferior y detalle adaptado. |
-| Estadísticas | Filtrar por ámbito y periodo, consultar evolución y seguimiento, y descargar la selección en CSV. |
-| Perfil | Editar nombre y foto, consultar contribuciones y buscar o filtrar el historial propio. |
-| Cuenta | Registrarse con correo y contraseña o iniciar sesión con Google. |
-| Android | Integración con cámara, Google Auth nativo y notificaciones mediante Capacitor. |
-
-La interfaz adapta su tema a la preferencia del sistema. Las páginas principales se cargan bajo demanda y los reportes se actualizan mediante suscripciones de Firestore.
-
-### Categorías
-
-**Nacional:** basurero clandestino, punto ecológico, incidente ambiental, río contaminado, poste de luz dañado, chorro público dañado, tubería dañada y obstrucción vial.
-
-**INSA:** basura botada.
-
-### Seguimiento comunitario
+- **Nacional:** basurero clandestino, punto ecológico, incidente ambiental, río contaminado, poste de luz dañado, chorro público dañado, tubería dañada y obstrucción vial.
+- **INSA:** basura botada.
 
 | Estado mostrado | Significado |
 | --- | --- |
-| Pendiente | Reporte sin confirmaciones comunitarias y que no se ha marcado como resuelto. |
-| Confirmado | Reporte con confirmaciones o un estado confirmado previamente registrado. |
-| Resuelto | Su autor lo ha marcado como atendido. |
-
-La presentación interpreta también los estados históricos de los datos. Una confirmación expresa respaldo comunitario; la resolución declarada por el autor no equivale a una verificación externa.
+| **Pendiente** | Reporte sin confirmaciones comunitarias y que no se ha marcado como resuelto. |
+| **Confirmado** | Reporte con confirmaciones o un estado confirmado previamente registrado. |
+| **Resuelto** | Su autor lo ha marcado como atendido. |
 
 ### Cómo se leen las estadísticas
 
-- Ámbitos **Nacional**, **Campus INSA** y **Todos**.
-- Todo el historial o últimos **30, 90 y 365 días**, según la fecha de creación y la hora de El Salvador.
-- Estados actuales de los reportes de la selección; no son un conteo de resoluciones realizadas durante ese periodo.
-- Gráfico diario para 30 días y mensual para los demás periodos. La vista histórica muestra los últimos 12 meses del gráfico.
-- Departamentos basados en el dato registrado, sin inferir fronteras mediante rectángulos. Los reportes sin departamento se identifican como tales.
-- Los registros sin fecha solo forman parte del total histórico, no del gráfico temporal.
+- Ámbitos **Nacional**, **Campus INSA** y **Todos**, según fecha de creación y hora de El Salvador.
+- Gráfico diario para 30 días y mensual para 90, 365 días o historial (últimos 12 meses).
+- Departamentos basados únicamente en el dato registrado; los registros sin fecha solo cuentan en el total histórico. Consulta los [criterios de cálculo y el diseño del perfil](docs/analytics-profile-update.md).
 
-Consulta los [criterios de cálculo y el diseño del perfil](docs/analytics-profile-update.md).
+---
 
-## Tecnologías
+## Instalación y ejecución
 
-| Capa | Herramientas |
-| --- | --- |
-| Interfaz | React 18, React Router DOM, CSS y variables de tema |
-| Desarrollo y compilación | Vite 4, ESLint y pruebas con `node:test` |
-| Mapas | Leaflet, React Leaflet y OpenStreetMap; plano PNG para INSA |
-| Búsqueda y direcciones | Nominatim |
-| Autenticación y datos | Firebase Authentication y Cloud Firestore |
-| Imágenes | Cloudinary |
-| Android | Capacitor 8, cámara, push notifications y Google Auth nativo |
-| Web publicada | Netlify |
+### Requisitos generales (Web)
 
-El mapa nacional usa tiles de OpenStreetMap; el tema oscuro se aplica con estilos sobre esa capa.
+- **Node.js 22 o superior** (requerido por la CLI de Capacitor y por CI).
+- **npm** y **Git**.
+- Proyecto de **Firebase** y cuenta de **Cloudinary** (*upload preset unsigned*).
 
-## Instalación
+### Requisitos adicionales para EcoMap Desktop (Windows / Tauri 2)
 
-### Requisitos
+- **Rust (`stable-x86_64-pc-windows-msvc`)** instalado vía [rustup](https://rustup.rs/).
+- **Visual Studio 2022 Build Tools** con la carga *Desarrollo para el escritorio con C++* y **Windows SDK**.
+- **Microsoft Edge WebView2 Runtime**.
 
-- **Node.js 22 o superior**, requerido por la CLI de Capacitor incluida en el proyecto.
-- npm.
-- Git para clonar el repositorio y colaborar.
-- Un proyecto Firebase y configuración de Cloudinary para utilizar los servicios.
-- Android Studio únicamente para trabajar en la versión Android.
+### Requisitos adicionales para Android
 
-### 1. Obtener el código e instalar dependencias
+- **Android Studio** únicamente si vas a compilar o modificar la app Android.
+
+### 1. Clonar e instalar dependencias
 
 ```bash
 git clone https://github.com/Akiyama93-INF/EcoMap-Web.git
@@ -160,11 +188,11 @@ cd EcoMap-Web
 npm ci --legacy-peer-deps
 ```
 
-Se utiliza `--legacy-peer-deps` para respetar el árbol de dependencias del proyecto, que combina Capacitor 8 con el plugin de Google Auth. Netlify emplea la misma opción en `netlify.toml`.
+> Se utiliza `--legacy-peer-deps` para mantener compatible el árbol de dependencias entre Capacitor 8 y `@codetrix-studio/capacitor-google-auth`. Netlify usa esa misma configuración en [`netlify.toml`](netlify.toml).
 
-### 2. Configurar el entorno
+### 2. Configurar variables de entorno
 
-Copia [`.env.example`](.env.example) a `.env` y completa los valores de tu proyecto:
+Copia [`.env.example`](.env.example) a `.env` y completa las credenciales públicas de tu proyecto Firebase y Cloudinary:
 
 ```env
 VITE_FIREBASE_API_KEY=
@@ -178,137 +206,102 @@ VITE_CLOUDINARY_CLOUD_NAME=
 VITE_CLOUDINARY_UPLOAD_PRESET=
 ```
 
-Las imágenes se suben a Cloudinary. `VITE_FIREBASE_STORAGE_BUCKET` pertenece a la configuración de Firebase; no determina dónde se guardan las fotos de los reportes.
+- **Para probar Google OAuth en EcoMap Desktop local:** define únicamente la variable pública `ECOMAP_GOOGLE_DESKTOP_CLIENT_ID` en tu sesión de desarrollo (sin prefijo `VITE_`). El intercambio del código OAuth se realiza contra la función serverless de Netlify (`GOOGLE_DESKTOP_CLIENT_ID` y `GOOGLE_DESKTOP_CLIENT_SECRET` configurados exclusivamente en el servidor de Netlify).
+- El archivo `.env` está ignorado por Git y nunca debe contener secretos de servidor. Consulta [Configuración de servicios](docs/services-setup.md).
 
-Las variables `VITE_*` se incorporan al cliente durante la compilación. No deben contener claves privadas, credenciales de servicio ni secretos de servidor. El archivo `.env` está excluido de Git.
+### 3. Comandos de ejecución y compilación
 
-La preparación de Firebase, autenticación y permisos se detalla en [Configuración de servicios](docs/services-setup.md).
+| Objetivo | Comando | Descripción |
+| --- | --- | --- |
+| **Web (desarrollo)** | `npm run dev` | Inicia Vite en [localhost:5173](http://localhost:5173). |
+| **Web (producción)** | `npm run build` | Compila la aplicación Web en `dist/`. |
+| **Web (vista previa)** | `npm run preview` | Sirve localmente la compilación `dist/`. |
+| **Desktop (desarrollo)** | `npm run desktop:dev` | Abre la ventana nativa Tauri conectada a Vite. |
+| **Desktop (instaladores)** | `npm run desktop:build` | Compila el binario Rust en modo release y genera los instaladores MSI y NSIS en `src-tauri/target/release/bundle/`. |
+| **Android** | `npm run build && npx cap sync android && npx cap open android` | Sincroniza la compilación Web y abre Android Studio. |
 
-### 3. Ejecutar
+---
 
-```bash
-npm run dev
-```
+## Desarrollo y contribución
 
-Abre la dirección que indique Vite, normalmente [localhost:5173](http://localhost:5173).
+### Comprobaciones automatizadas
 
-## Comprobaciones
-
-| Comando | Función |
+| Comando | Qué verifica |
 | --- | --- |
-| `npm run lint` | Revisa el código JavaScript y JSX. |
-| `npm test` | Ejecuta las pruebas de filtros, estados, fechas, estadísticas y CSV. |
-| `npm run build` | Genera la versión de producción en `dist/`. |
-| `npm run preview` | Sirve localmente la compilación generada. |
+| `npm run lint` | Reglas de ESLint en `src/` (`js` y `jsx`). |
+| `npm test` | Pruebas unitarias en `tests/` con `node:test` (estadísticas, filtros, compatibilidad WebView, proxy OAuth, Material 3). |
+| `npm run build` | Empaquetado de producción en `dist/`. |
+| `cargo test --manifest-path src-tauri/Cargo.toml` | Pruebas unitarias del backend Rust (PKCE `S256`, callback OAuth, `state` y validación del endpoint proxy). |
 
-Antes de enviar un cambio:
+El flujo [CI](.github/workflows/ci.yml) ejecuta `npm ci --legacy-peer-deps`, `npm run lint`, `npm test` y `npm run build` con **Node.js 22** en cada push y Pull Request hacia `main`.
 
-```bash
-npm run lint
-npm test
-npm run build
-```
+### Despliegue Web y Netlify Function
 
-Las pruebas automatizadas se complementan con una revisión en escritorio y teléfono. Los cambios de autenticación, fotos o escritura de datos deben comprobarse con una cuenta de prueba; el APK requiere una revisión en dispositivo.
+Netlify compila `dist/`, sirve las rutas SPA mediante [`netlify.toml`](netlify.toml) y expone las funciones desde `netlify/functions/`:
 
-El workflow [CI](.github/workflows/ci.yml) ejecuta `npm ci --legacy-peer-deps`, lint, pruebas y build con **Node.js 22** en los push a `main` y Pull Requests dirigidos a `main`. Utiliza caché de npm y permiso `contents: read`, sin secretos ni pasos de despliegue. Las pruebas de utilidades y la compilación no requieren conectarse a Firebase o Cloudinary.
+1. Trabajar en una rama y abrir un Pull Request hacia `main`.
+2. Verificar los checks de CI y el Deploy Preview en Netlify.
+3. Configurar en Netlify (*Environment variables*, scope **Functions**) las variables `GOOGLE_DESKTOP_CLIENT_ID` y `GOOGLE_DESKTOP_CLIENT_SECRET` (marcada como secreta).
+4. Fusionar los cambios aprobados en `main`.
 
-## Despliegue
+> **Publicar la Web no genera una nueva APK ni nuevos instaladores de Windows.** Cada plataforma mantiene su flujo de empaquetado independiente.
 
-Netlify compila la aplicación con `npm run build`, publica `dist/` y reescribe las rutas para React Router. La configuración está en [`netlify.toml`](netlify.toml).
-
-Flujo utilizado para la web:
-
-1. Trabajar en una rama y abrir un pull request.
-2. Revisar las comprobaciones y el Deploy Preview de Netlify.
-3. Fusionar los cambios aprobados en `main`.
-4. Comprobar el despliegue de producción y el sitio público.
-
-Las variables de entorno deben configurarse también en Netlify para los contextos que correspondan. El archivo `.env` local no se publica como configuración del servicio.
-
-**Publicar la web no actualiza el APK ni despliega reglas de Firebase.** Son procesos independientes.
-
-## Android
-
-La versión Android se mantiene en **v3.5.5**. La actualización web v3.5.6 no modifica el proyecto nativo ni genera una APK.
-
-El proyecto nativo está en [`android/`](android/). Para sincronizar la web:
-
-```bash
-npm run build
-npx cap sync android
-npx cap open android
-```
-
-En Android Studio se puede generar un APK firmado desde **Build → Generate Signed Bundle / APK**. El código incluye integraciones para cámara, permisos de ubicación y notificaciones; Google Auth nativo requiere la configuración correspondiente del proyecto Firebase y la aplicación Android.
-
-Consulta las [publicaciones del repositorio](https://github.com/Akiyama93-INF/EcoMap-Web/releases) para las versiones que el equipo haya distribuido.
-
-## Estructura
+### Estructura del proyecto
 
 ```text
 EcoMap-Web/
-├── .github/                 # CI y plantillas de Issues y Pull Requests
-├── android/                 # Aplicación Android con Capacitor
-├── docs/                    # Guías y capturas reales del producto
-├── public/                  # Logotipo y plano del INSA
+├── .github/                  # CI y plantillas de Issues y Pull Requests
+├── android/                  # Proyecto nativo Android con Capacitor 8
+├── docs/                     # Guías, capturas reales y recursos visuales (assets/)
+├── netlify/
+│   └── functions/            # Proxy serverless seguro para Google OAuth Desktop
+├── public/                   # Logotipo, favicon y plano del campus INSA
 ├── src/
-│   ├── components/          # Mapas, reportes, navegación y perfil
-│   ├── context/             # Tema de la interfaz
-│   ├── firebase/            # Autenticación, datos, imágenes y notificaciones
-│   ├── hooks/               # Estado, suscripciones, GPS y cámara
-│   ├── pages/               # Pantallas y rutas
-│   ├── styles/              # Estilos de componentes y páginas
-│   └── utils/               # Categorías, filtros y cálculos de estadísticas
-├── tests/                   # Pruebas de regresión
-├── .env.example             # Variables de configuración, sin valores privados
+│   ├── components/           # Mapas, reportes, bottom sheet, navegación y pie de página
+│   ├── context/              # Tema claro/oscuro
+│   ├── firebase/             # Autenticación, Firestore, Cloudinary y notificaciones
+│   ├── hooks/                # Estado, suscripciones, GPS, viewport y cámara móvil
+│   ├── pages/                # Pantallas y rutas públicas/privadas (/privacy incluida)
+│   ├── platform/             # Detección de destino (Web, Capacitor, Tauri) y puente Desktop OAuth
+│   ├── styles/               # Tokens Material 3 Expressive, estilos compartidos y páginas
+│   └── utils/                # Categorías, privacidad de pines, filtros y estadísticas
+├── src-tauri/                # Aplicación nativa Windows con Rust y Tauri 2
+│   ├── capabilities/         # Permisos de mínimo privilegio (Tauri ACL)
+│   ├── icons/                # Iconos nativos multiplataforma
+│   └── src/                  # Comandos Rust (google_oauth.rs, lib.rs, main.rs)
+├── tests/                    # Pruebas unitarias (JS + Netlify Function)
+├── .env.example              # Plantilla de variables sin secretos
 ├── capacitor.config.json
 ├── netlify.toml
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
-├── LICENSE                  # Licencia MIT y aviso de autoría
+├── LICENSE
 └── README.md
 ```
 
-## Documentación
+### Documentación adicional
 
-- [Comodidad en escritorio y compatibilidad móvil](docs/desktop-update.md).
-- [Estadísticas, perfil y criterios de cálculo](docs/analytics-profile-update.md).
-- [Configuración de servicios y modelo de datos](docs/services-setup.md).
-- [Procedencia y actualización de las capturas](docs/screenshots/README.md).
-- [Historial de cambios](CHANGELOG.md).
-- [Guía de contribución](CONTRIBUTING.md).
-- [Código de conducta](CODE_OF_CONDUCT.md).
-- [Alcance del mantenimiento v3.5.6 y pendientes](docs/maintenance-v3.5.6.md).
+- [Comodidad en escritorio y compatibilidad móvil](docs/desktop-update.md)
+- [Estadísticas, perfil y criterios de cálculo](docs/analytics-profile-update.md)
+- [Configuración de servicios y modelo de datos](docs/services-setup.md)
+- [Procedencia y actualización de las capturas](docs/screenshots/README.md)
+- [Historial de cambios](CHANGELOG.md)
+- [Guía de contribución](CONTRIBUTING.md)
+- [Código de conducta](CODE_OF_CONDUCT.md)
 
-## Contribuir
+### Cómo contribuir
 
-Abre una propuesta o incidencia en [GitHub Issues](https://github.com/Akiyama93-INF/EcoMap-Web/issues) explicando el problema, el resultado esperado y, si corresponde, cómo reproducirlo.
+Abre un Issue en [GitHub Issues](https://github.com/Akiyama93-INF/EcoMap-Web/issues) o sigue los pasos de la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md).
 
-La [guía de contribución](CONTRIBUTING.md) explica cómo preparar el entorno, trabajar desde una rama o fork, ejecutar las comprobaciones y abrir un Pull Request. Revisa también el [código de conducta](CODE_OF_CONDUCT.md). Las plantillas de GitHub ayudan a describir errores, propuestas y cambios con la información necesaria para revisarlos.
+---
 
-## Equipo y créditos
+## Créditos y licencia
 
 Proyecto del **Instituto Nacional de Santa Ana (INSA)**, Especialidad **ITSI 2.º H**.
 
-Mapas y datos geográficos de **OpenStreetMap** y sus colaboradores, con Leaflet para su visualización. Las fotografías y descripciones de los reportes corresponden a sus autores. El plano institucional y el logotipo forman parte de los recursos de EcoMap.
+Mapas y datos geográficos de **OpenStreetMap** y sus colaboradores, renderizados con **Leaflet**. Las fotografías y descripciones de los reportes pertenecen a sus respectivos autores.
 
-## Licencia y código abierto
-
-EcoMap es un proyecto de código abierto distribuido bajo la **Licencia MIT**.
-
-Creemos que la tecnología puede contribuir al cuidado del medioambiente mediante la colaboración y el intercambio de conocimientos.
-
-Por ello, cualquier persona puede:
-
-- **Clonar** el repositorio y explorar su funcionamiento.
-- **Modificar** el código para desarrollar nuevas funcionalidades.
-- **Contribuir** mediante Pull Requests y propuestas de mejora.
-- **Compartir y reutilizar** el software en otros proyectos, incluso comerciales, respetando las condiciones de la licencia MIT.
-
-### Derechos de autor
+EcoMap es software de código abierto bajo la **Licencia MIT**. Consulta [LICENSE](LICENSE) para conocer los términos completos.
 
 Copyright © 2026 Akiyama93-INF.
-
-Consulta el archivo [LICENSE](LICENSE) para conocer los términos completos de uso, modificación y distribución.

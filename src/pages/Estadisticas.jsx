@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import useAnalyticsReports from '../hooks/useAnalyticsReports'
+import useDocumentLayout from '../hooks/useDocumentLayout'
 import { buildAnalytics, formatDate, getScope, reportsCSV, STATUS_LABELS } from '../utils/analytics'
 import { getReportStatus } from '../utils/reportFilters'
 import '../styles/pages/Workspace.css'
@@ -27,6 +28,7 @@ function exportReports(reports) {
 }
 
 export default function Estadisticas() {
+  useDocumentLayout('workspace')
   const [scope, setScope] = useState('nacional')
   const [period, setPeriod] = useState('all')
   const { reports, loading, error, isOffline, retry } = useAnalyticsReports()

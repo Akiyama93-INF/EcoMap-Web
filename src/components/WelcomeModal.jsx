@@ -1,13 +1,14 @@
 // WelcomeModal — aparece una sola vez a visitantes nuevos sin cuenta
 // Usa localStorage para recordar que ya fue visto
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 import '../styles/components/WelcomeModal.css'
 
 const STORAGE_KEY = 'ecomap_welcomed'
 
 function WelcomeModal() {
   const [visible, setVisible] = useState(false)
+  const cardRef = useRef(null)
 
   useEffect(() => {
     // Solo mostrar si nunca han visto el modal
@@ -18,10 +19,33 @@ function WelcomeModal() {
     }
   }, [])
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     localStorage.setItem(STORAGE_KEY, '1')
     setVisible(false)
-  }
+  }, [])
+
+  useEffect(() => {
+    if (!visible) return
+    const previousFocus = document.activeElement
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    cardRef.current?.focus({ preventScroll: true })
+    const handleKeys = (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); handleClose() }
+      if (event.key !== 'Tab') return
+      const items = [...cardRef.current.querySelectorAll('a[href], button:not(:disabled)')]
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === cardRef.current)) { event.preventDefault(); last?.focus() }
+      else if (!event.shiftKey && (document.activeElement === last || document.activeElement === cardRef.current)) { event.preventDefault(); first?.focus() }
+    }
+    document.addEventListener('keydown', handleKeys)
+    return () => {
+      document.removeEventListener('keydown', handleKeys)
+      document.body.style.overflow = previousOverflow
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true })
+    }
+  }, [visible, handleClose])
 
   if (!visible) return null
 
@@ -32,7 +56,7 @@ function WelcomeModal() {
       aria-modal="true"
       aria-label="Bienvenida a EcoMap"
     >
-      <div className="wm-card">
+      <div className="wm-card" ref={cardRef} tabIndex={-1}>
 
         {/* Encabezado */}
         <div className="wm-header">

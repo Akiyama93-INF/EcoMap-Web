@@ -12,6 +12,7 @@ import WaterReportFields    from './WaterReportFields'
 import PipelineReportFields from './PipelineReportFields'
 import RoadReportFields     from './RoadReportFields'
 import { useCameraNative }  from '../hooks/useCameraNative'
+import { isTauri }          from '../platform'
 import '../styles/components/ReportForm.css'
 
 function getDistanceMeters(lat1, lng1, lat2, lng2) {
@@ -126,6 +127,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
   const galleryInputRef = useRef(null)
 
   const { takePhoto, pickFromGallery, isNative, error: camError } = useCameraNative()
+  const isDesktop = isTauri()
   const { gpsLoading, gpsError, getPosition } = useFormGeolocation()
 
   // Crear una sola URL temporal y liberarla al cambiar o desmontar la imagen.
@@ -317,7 +319,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
               key={cat.id}
               className={`category-option${formData.category === cat.name ? ' selected' : ''}`}
               style={formData.category === cat.name
-                ? { borderColor: cat.color, backgroundColor: cat.color + '15' } : {}}
+                ? { borderColor: cat.color, backgroundColor: `var(--category-${cat.id}-container)` } : {}}
             >
               <input type="radio" name="category" value={cat.name}
                 checked={formData.category === cat.name} onChange={handleCategoryChange} />
@@ -339,7 +341,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
                 <button key={sub.id} type="button"
                   className={`subtype-chip${active ? ' active' : ''}`}
                   style={active ? { borderColor: selectedCat.color,
-                    backgroundColor: selectedCat.color + '18', color: selectedCat.mapColor } : {}}
+                    backgroundColor: `var(--category-${selectedCat.id}-container)`, color: selectedCat.color } : {}}
                   onClick={() => toggleSubtype(sub.id)}>
                   {sub.icon} {sub.label}
                 </button>
@@ -361,7 +363,7 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
           onChange={handleChange}
           placeholder="Describe la situación con al menos 10 caracteres..." rows={4} />
         <small className="desc-counter"
-          style={{ color: formData.description.trim().length < 10 ? '#e74c3c' : '#27ae60' }}>
+          style={{ color: formData.description.trim().length < 10 ? 'var(--danger-color)' : 'var(--primary-color)' }}>
           {formData.description.trim().length} / 10 caracteres mínimo
         </small>
       </div>
@@ -383,6 +385,18 @@ function ReportForm({ location, onSubmit, onCancel, markers = [], onConfirmExist
                 ✕ Quitar
               </button>
             </div>
+          </div>
+        ) : isDesktop ? (
+          <div className="image-capture-row">
+            <button type="button"
+              className="image-capture-btn image-capture-btn--gallery"
+              onClick={handleGalleryBtn}>
+              🖼 Seleccionar fotografía
+            </button>
+
+            <input ref={galleryInputRef} type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleGalleryInputChange} className="image-input-hidden" aria-hidden="true" />
           </div>
         ) : (
           <div className="image-capture-row">

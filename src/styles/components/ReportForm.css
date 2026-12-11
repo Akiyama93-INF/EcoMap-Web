@@ -1,7 +1,7 @@
 .report-form {
   background-color: var(--white);
   padding: 1.5rem;
-  border-radius: var(--border-radius);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
 
@@ -79,37 +79,6 @@
 }
 
 /* Grupos generales */
-.form-group {
-  margin-bottom: 1.25rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-weight: 500;
-  font-size: 0.9rem;
-  color: var(--text-color);
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  font-size: 0.95rem;
-  transition: var(--transition);
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-  outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
-}
-
 .file-name {
   display: inline-block;
   margin-top: 0.4rem;
@@ -157,38 +126,7 @@
   box-shadow: none;
 }
 
-.submit-btn {
-  flex: 2;
-  padding: 0.7rem;
-  background-color: var(--primary-color);
-  color: var(--white);
-  font-weight: bold;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: var(--transition);
-  border: none;
-}
-
-.submit-btn:hover:not(:disabled) {
-  background-color: #27ae60;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
-}
-
-.submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.error-message {
-  background-color: var(--error-bg);
-  color: var(--danger-color);
-  padding: 0.75rem;
-  border-radius: var(--border-radius);
-  border-left: 4px solid var(--danger-color);
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-}
+.report-form .submit-btn { flex: 2; }
 
 /* ── Fase 3: subtypes grid ────────────────────────────────────── */
 .optional {
@@ -206,7 +144,7 @@
 .subtype-chip {
   padding: 0.35rem 0.65rem;
   border: 1.5px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   background: var(--white);
   font-size: 0.82rem;
   cursor: pointer;
@@ -308,8 +246,8 @@
 .nearby-confirm-btn {
   flex: 1;
   padding: 0.5rem 0.75rem;
-  background-color: #f39c12;
-  color: white;
+  background-color: var(--warning-color);
+  color: var(--on-warning);
   border: none;
   border-radius: var(--border-radius);
   font-size: 0.85rem;
@@ -319,7 +257,7 @@
 }
 
 .nearby-confirm-btn:hover {
-  background-color: #d68910;
+  background-color: var(--warning-text);
   transform: none;
   box-shadow: none;
 }
@@ -414,7 +352,7 @@
 
 .image-capture-btn--camera {
   background-color: var(--primary-color);
-  color: #ffffff;
+  color: var(--on-primary);
   border-color: var(--primary-color);
 }
 
@@ -450,7 +388,7 @@
 
 .image-remove-btn:hover {
   background: var(--danger-color);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 /* ── Botón GPS preciso (scope nacional) ──────────────────────── */
 .gps-location-btn {
@@ -461,7 +399,7 @@
   width: 100%;
   padding: 0.65rem 0.75rem;
   background-color: var(--secondary-color);
-  color: #ffffff;
+  color: var(--on-secondary);
   border: none;
   border-radius: var(--border-radius);
   font-size: 0.92rem;
@@ -473,7 +411,7 @@
 }
 
 .gps-location-btn:hover:not(:disabled) {
-  background-color: #1a8a4a;
+  background-color: var(--secondary-color-dark);
   opacity: 1;
 }
 
@@ -499,3 +437,6 @@
   color: var(--text-light);
   font-style: italic;
 }
+/* Radio/checkbox labels own the touch target; native inputs keep their proportions. */
+.report-form :is(.category-option, .pole-area-option, .water-area-option, .pipeline-severity-option, .road-option, .pole-checkbox-label, .water-checkbox-label, .pipeline-checkbox-label, .road-checkbox-label) { min-height: var(--touch-target); }
+.report-form label:focus-within { outline: var(--focus-ring); outline-offset: 2px; }

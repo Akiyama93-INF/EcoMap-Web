@@ -1,0 +1,43 @@
+/* Progressive CSS: no change to Android/API or Capacitor WebView minimums. */
+:root {
+  --eco-viewport-height: 100vh;
+  --eco-safe-top: var(--safe-area-inset-top, 0px);
+  --eco-safe-bottom: var(--safe-area-inset-bottom, 0px);
+  --eco-safe-left: var(--safe-area-inset-left, 0px);
+  --eco-safe-right: var(--safe-area-inset-right, 0px);
+  --primary-alpha-0: transparent;
+  --primary-alpha-15: rgba(40, 103, 79, .15);
+  --primary-alpha-20: rgba(40, 103, 79, .2);
+  --primary-alpha-25: rgba(40, 103, 79, .25);
+  --primary-alpha-30: rgba(40, 103, 79, .3);
+  --primary-alpha-40: rgba(40, 103, 79, .4);
+}
+[data-theme="dark"] {
+  --primary-alpha-15: rgba(155, 213, 176, .15);
+  --primary-alpha-20: rgba(155, 213, 176, .2);
+  --primary-alpha-25: rgba(155, 213, 176, .25);
+  --primary-alpha-30: rgba(155, 213, 176, .3);
+  --primary-alpha-40: rgba(155, 213, 176, .4);
+}
+@supports (height: 100dvh) { :root { --eco-viewport-height: 100dvh; } }
+@supports (padding-top: env(safe-area-inset-top)) {
+  :root {
+    /* Capacitor 8.4.1 injects these variables for affected Android WebViews. */
+    --eco-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --eco-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --eco-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+    --eco-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  }
+}
+@supports (color: color-mix(in srgb, red, transparent)) {
+  :root, [data-theme="dark"] {
+    --primary-alpha-0: color-mix(in srgb, var(--primary-color) 0%, transparent);
+    --primary-alpha-15: color-mix(in srgb, var(--primary-color) 15%, transparent);
+    --primary-alpha-20: color-mix(in srgb, var(--primary-color) 20%, transparent);
+    --primary-alpha-25: color-mix(in srgb, var(--primary-color) 25%, transparent);
+    --primary-alpha-30: color-mix(in srgb, var(--primary-color) 30%, transparent);
+    --primary-alpha-40: color-mix(in srgb, var(--primary-color) 40%, transparent);
+  }
+}
+/* Native inert blocks pointer events too; older WebViews need this explicitly. */
+[inert] { pointer-events: none; }

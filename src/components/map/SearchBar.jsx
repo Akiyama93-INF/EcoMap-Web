@@ -2,13 +2,15 @@ import PropTypes from 'prop-types'
 // Buscador de lugares en El Salvador mediante Nominatim
 // Muestra sugerencias y emite la ubicación seleccionada al componente padre
 
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useId } from 'react'
 import useNominatim from '../../hooks/useNominatim'
 import '../../styles/components/SearchBar.css'
 
-function SearchBar({ onLocationSelect }) {
+function SearchBar({ onLocationSelect, onSearchFocus }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(-1)
+  const listId = useId()
   const { results, loading, error, search, clearResults } = useNominatim()
   const containerRef = useRef(null)
 
@@ -19,12 +21,13 @@ function SearchBar({ onLocationSelect }) {
         setOpen(false)
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('pointerdown', handleClickOutside)
+    return () => document.removeEventListener('pointerdown', handleClickOutside)
   }, [])
 
   const handleChange = (e) => {
     const value = e.target.value
+    setActiveIndex(-1)
     setQuery(value)
     setOpen(true)
     search(value)
@@ -51,13 +54,23 @@ function SearchBar({ onLocationSelect }) {
   }
 
   const handleKeyDown = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      setOpen(true)
+      setActiveIndex((index) => Math.max(0, Math.min(results.length - 1, index + (e.key === 'ArrowDown' ? 1 : -1))))
+    }
+    if (e.key === 'Enter' && open && results[activeIndex]) {
+      e.preventDefault()
+      handleSelect(results[activeIndex])
+    }
+    if (e.key === 'Tab') setOpen(false)
     if (e.key === 'Escape') {
       setOpen(false)
       clearResults()
     }
   }
 
-  const showDropdown = open && (results.length > 0 || loading || error)
+  const showDropdown = open && query.trim().length >= 2
 
   return (
     <div className="searchbar-wrapper" ref={containerRef}>
@@ -83,8 +96,11 @@ function SearchBar({ onLocationSelect }) {
           placeholder="Buscar en El Salvador..."
           value={query}
           onChange={handleChange}
-          onFocus={() => results.length > 0 && setOpen(true)}
+          onFocus={() => { onSearchFocus?.(); if (results.length > 0) setOpen(true) }}
           onKeyDown={handleKeyDown}
+          role="combobox"
+          aria-controls={listId}
+          aria-activedescendant={showDropdown && results[activeIndex] ? `${listId}-${activeIndex}` : undefined}
           aria-label="Buscar ubicación"
           aria-autocomplete="list"
           aria-expanded={showDropdown}
@@ -102,7 +118,7 @@ function SearchBar({ onLocationSelect }) {
       </div>
 
       {showDropdown && (
-        <ul className="searchbar-dropdown" role="listbox">
+        <ul id={listId} className="searchbar-dropdown" role="listbox" aria-label="Ubicaciones encontradas">
           {loading && (
             <li className="searchbar-status">Buscando...</li>
           )}
@@ -115,12 +131,14 @@ function SearchBar({ onLocationSelect }) {
             <li className="searchbar-status">No se encontraron resultados en El Salvador</li>
           )}
 
-          {results.map((result) => (
+          {results.map((result, index) => (
             <li
               key={result.place_id}
               className="searchbar-item"
               onClick={() => handleSelect(result)}
               role="option"
+              id={`${listId}-${index}`}
+              aria-selected={activeIndex === index}
             >
               <svg
                 className="searchbar-item-icon"
@@ -148,4 +166,5 @@ export default SearchBar
 
 SearchBar.propTypes = {
   onLocationSelect: PropTypes.func,
+  onSearchFocus: PropTypes.func,
 }

@@ -7,6 +7,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth } from './firebase/firebaseInit'
 import notificationService from './firebase/notificationService'
+import { isTauri, openExternal } from './platform'
 
 import Navbar            from './components/Navbar'
 import Footer, { CompactFooter } from './components/Footer'
@@ -37,9 +38,33 @@ function AppContent() {
     const unsub = onAuthStateChanged(auth, (user) => {
       if (user) {
         notificationService.inicializar(user.uid)
+      } else {
+        notificationService.detenerDesktop()
       }
     })
-    return () => unsub()
+    return () => {
+      unsub()
+      notificationService.detenerDesktop()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!isTauri()) return undefined
+
+    const onDocumentClick = (event) => {
+      if (event.defaultPrevented) return
+      const anchor = event.target?.closest?.('a[href]')
+      if (!anchor) return
+      const href = anchor.getAttribute('href')
+      if (!href) return
+      if (/^(https?:\/\/|mailto:)/i.test(href)) {
+        event.preventDefault()
+        void openExternal(href)
+      }
+    }
+
+    document.addEventListener('click', onDocumentClick)
+    return () => document.removeEventListener('click', onDocumentClick)
   }, [])
 
   return (
