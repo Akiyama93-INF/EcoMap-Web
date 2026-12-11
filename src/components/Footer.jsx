@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import '../styles/components/Footer.css'
 
 function Footer() {
@@ -24,6 +25,11 @@ Estamos disponibles para ayudarte.
     
 <br></br>ecomap.proyecto@gmail.com
 </a>
+          </li>
+          <li>
+            <Link to="/privacy" className="contact-email">
+              Política de privacidad
+            </Link>
           </li>
           </ul>
         </div>
