@@ -10,6 +10,7 @@ import notificationService from './firebase/notificationService'
 import { isTauri, openExternal } from './platform'
 
 import Navbar            from './components/Navbar'
+import Footer, { CompactFooter } from './components/Footer'
 import WelcomeModal      from './components/WelcomeModal'
 import Loading           from './components/Loading'
 import ScrollToTopButton from './components/ScrollToTopButton'
@@ -28,6 +29,10 @@ import './styles/App.css'
 
 function AppContent() {
   const location = useLocation()
+  const isMapRoute =
+    location.pathname === '/' ||
+    location.pathname === '/nacional' ||
+    location.pathname === '/insa'
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (user) => {
@@ -83,6 +88,7 @@ function AppContent() {
         </Suspense>
       </main>
 
+      {isMapRoute ? <CompactFooter /> : <Footer />}
       <ScrollToTopButton />
     </div>
   )

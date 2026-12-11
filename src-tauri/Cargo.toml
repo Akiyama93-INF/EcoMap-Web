@@ -1,6 +1,6 @@
 [package]
 name = "ecomap-desktop"
-version = "3.5.5"
+version = "3.5.6"
 description = "EcoMap - aplicación de escritorio para Windows"
 authors = ["EcoMap"]
 edition = "2021"

@@ -1,6 +1,5 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { handleExternalLink } from '../platform'
 import '../styles/pages/Privacy.css'
 
 const CONTACT_EMAIL = 'ecomap.proyecto@gmail.com'
@@ -29,11 +28,7 @@ function Privacy() {
           <p>
             Para consultas sobre privacidad o solicitudes relacionadas con tus datos,
             puedes escribir al correo oficial:{' '}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="privacy-link"
-              onClick={(e) => handleExternalLink(e, `mailto:${CONTACT_EMAIL}`)}
-            >
+            <a href={`mailto:${CONTACT_EMAIL}`} className="privacy-link">
               {CONTACT_EMAIL}
             </a>.
           </p>
@@ -223,11 +218,7 @@ function Privacy() {
             <li>
               <strong>Solicitudes manuales:</strong> para solicitar la eliminación de tu
               cuenta, de un reporte o de fotografías asociadas, escribe a{' '}
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="privacy-link"
-                onClick={(e) => handleExternalLink(e, `mailto:${CONTACT_EMAIL}`)}
-              >
+              <a href={`mailto:${CONTACT_EMAIL}`} className="privacy-link">
                 {CONTACT_EMAIL}
               </a>{' '}
               indicando el correo electrónico de tu cuenta y los datos que deseas retirar.
@@ -235,11 +226,11 @@ function Privacy() {
           </ul>
         </section>
 
-        <footer className="privacy-footer-actions">
+        <div className="privacy-footer-actions">
           <Link to="/" className="privacy-back-btn">
             Volver al mapa
           </Link>
-        </footer>
+        </div>
       </article>
     </div>
   )
