@@ -56,7 +56,7 @@
 
 @media (max-width: 768px) {
   .footer {
-    padding: 2rem 1rem 1rem;
+    padding: 2rem 1rem calc(60px + 1.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   .footer-container {
@@ -80,4 +80,40 @@
 
 .contact-email:visited {
     color: #2ecc71;
+}
+
+.footer--compact {
+  margin-top: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--surface);
+}
+
+.footer-compact-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.footer-compact-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.footer-compact-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer--compact {
+    padding: 0.55rem 1rem calc(60px + 0.65rem + env(safe-area-inset-bottom, 0px));
+  }
 }

@@ -2,8 +2,22 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/components/Footer.css'
 
-function Footer() {
+function Footer({ compact = false }) {
   const currentYear = new Date().getFullYear()
+
+  if (compact) {
+    return (
+      <footer className="footer footer--compact">
+        <div className="footer-compact-inner">
+          <span>&copy; {currentYear} EcoMap</span>
+          <span aria-hidden="true">·</span>
+          <Link to="/privacy" className="footer-compact-link">
+            Política de privacidad
+          </Link>
+        </div>
+      </footer>
+    )
+  }
 
   return (
     <footer className="footer">

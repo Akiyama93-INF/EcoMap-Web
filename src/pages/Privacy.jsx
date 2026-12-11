@@ -226,11 +226,11 @@ function Privacy() {
           </ul>
         </section>
 
-        <footer className="privacy-footer-actions">
+        <div className="privacy-footer-actions">
           <Link to="/" className="privacy-back-btn">
             Volver al mapa
           </Link>
-        </footer>
+        </div>
       </article>
     </div>
   )

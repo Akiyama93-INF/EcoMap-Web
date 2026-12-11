@@ -9,6 +9,7 @@ import { auth } from './firebase/firebaseInit'
 import notificationService from './firebase/notificationService'
 
 import Navbar            from './components/Navbar'
+import Footer            from './components/Footer'
 import WelcomeModal      from './components/WelcomeModal'
 import Loading           from './components/Loading'
 import ScrollToTopButton from './components/ScrollToTopButton'
@@ -27,6 +28,10 @@ import './styles/App.css'
 
 function AppContent() {
   const location = useLocation()
+  const isMapRoute =
+    location.pathname === '/' ||
+    location.pathname === '/nacional' ||
+    location.pathname === '/insa'
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (user) => {
@@ -58,6 +63,7 @@ function AppContent() {
         </Suspense>
       </main>
 
+      <Footer compact={isMapRoute} />
       <ScrollToTopButton />
     </div>
   )
