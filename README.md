@@ -67,7 +67,7 @@ Los instaladores oficiales para **Windows (64 bits / x64)** están disponibles e
 | `EcoMap_4.0.0_x64_es-ES.msi` | **Windows Installer (MSI)** | Instalación estándar de Windows en español o despliegue en equipos administrados. | [Descargar `.msi`](https://github.com/Akiyama93-INF/EcoMap-Web/releases/download/v4.0.0/EcoMap_4.0.0_x64_es-ES.msi) |
 
 - **Requisitos de ejecución en Windows:** Windows 10 u 11 (x64) y **Microsoft Edge WebView2 Runtime** (preinstalado en Windows 11; el instalador incluye el bootstrapper automático si hiciera falta).
-- **Instaladores sin firma digital comercial en esta versión:** si Windows SmartScreen muestra una advertencia al abrir un instalador descargado por primera vez, verifica siempre que provenga de la [Release oficial en GitHub](https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/v4.0.0).
+- **Instaladores sin firma digital comercial en esta versión:** si Windows SmartScreen muestra una advertencia al abrir un instalador descargado por primera vez, verifica siempre que provenga de la [Release oficial en GitHub](https://github.com/Akiyama93-INF/EcoMap-Web/releases/tag/V4.0.0).
 
 ---
 
