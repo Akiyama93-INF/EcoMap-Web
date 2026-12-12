@@ -1,171 +1,339 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="ecomap-banner-title ecomap-banner-desc">
-  <title id="ecomap-banner-title">EcoMap 4.0.0 — Generación nativa con Rust y Tauri 2</title>
-  <desc id="ecomap-banner-desc">Banner vectorial de EcoMap 4.0.0 mostrando cartografía topográfica, identidad ecológica y conectividad entre Web, Android y Windows Desktop.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-labelledby="ecomap-banner-title ecomap-banner-desc">
+  <title id="ecomap-banner-title">EcoMap 4.0.0 — Ecosistema Multiplataforma de Tecnología Ambiental</title>
+  <desc id="ecomap-banner-desc">Banner principal de EcoMap 4.0.0: plataforma ciudadana de mapeo ambiental e infraestructura con Web (React 18 y Netlify), Android (Capacitor 8 y Firebase) y Desktop (Rust y Tauri 2), conectados a través de EcoMap Core sobre cartografía digital.</desc>
 
   <defs>
-    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#07110D" />
-      <stop offset="52%" stop-color="#0D2219" />
-      <stop offset="100%" stop-color="#091820" />
+    <!-- Fondo profundo -->
+    <linearGradient id="bg-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030A08" />
+      <stop offset="48%" stop-color="#071B15" />
+      <stop offset="100%" stop-color="#061420" />
     </linearGradient>
 
-    <radialGradient id="glow-emerald" cx="24%" cy="30%" r="55%">
+    <!-- Brillos atmosféricos -->
+    <radialGradient id="glow-emerald" cx="18%" cy="38%" r="48%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0.24" />
-      <stop offset="60%" stop-color="#168B47" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#07110D" stop-opacity="0" />
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#030A08" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="glow-cyan" cx="82%" cy="62%" r="48%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
-      <stop offset="65%" stop-color="#0EA5E9" stop-opacity="0.04" />
-      <stop offset="100%" stop-color="#091820" stop-opacity="0" />
+    <radialGradient id="glow-mint" cx="62%" cy="68%" r="38%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#071B15" stop-opacity="0" />
     </radialGradient>
 
-    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#34D399" />
-      <stop offset="55%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#38BDF8" />
+    <radialGradient id="glow-cyan" cx="88%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.20" />
+      <stop offset="58%" stop-color="#0891B2" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#061420" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gradientes de marca y acento -->
+    <linearGradient id="brand-eco" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="55%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#10B981" />
     </linearGradient>
 
-    <linearGradient id="card-surface" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#122B21" stop-opacity="0.92" />
-      <stop offset="100%" stop-color="#0C1E1B" stop-opacity="0.92" />
+    <linearGradient id="accent-spectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#22D3EE" />
     </linearGradient>
 
-    <pattern id="map-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#34D399" stroke-opacity="0.06" stroke-width="1" />
+    <linearGradient id="border-spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.40" />
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.38" />
+    </linearGradient>
+
+    <!-- Superficies Material 3 Expressive -->
+    <linearGradient id="surface-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E261F" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#091A22" stop-opacity="0.94" />
+    </linearGradient>
+
+    <linearGradient id="surface-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#123228" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#0A2029" stop-opacity="0.96" />
+    </linearGradient>
+
+    <linearGradient id="surface-map" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B241D" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#071822" stop-opacity="0.92" />
+    </linearGradient>
+
+    <linearGradient id="version-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.18" />
+    </linearGradient>
+
+    <!-- Retícula cartográfica de fondo -->
+    <pattern id="geo-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#34D399" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+
+    <!-- Retícula del plano isométrico -->
+    <pattern id="iso-lines" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#34D399" stroke-opacity="0.12" stroke-width="0.9" />
     </pattern>
 
     <clipPath id="banner-clip">
-      <rect x="0" y="0" width="1280" height="420" rx="24" />
+      <rect x="0" y="0" width="1600" height="520" rx="28" />
+    </clipPath>
+
+    <clipPath id="map-plane-clip">
+      <polygon points="1032,226 1296,306 1070,484 806,404" />
     </clipPath>
   </defs>
 
   <g clip-path="url(#banner-clip)">
-    <!-- Base y brillos -->
-    <rect x="0" y="0" width="1280" height="420" fill="url(#bg-grad)" />
-    <rect x="0" y="0" width="1280" height="420" fill="url(#map-grid)" />
-    <rect x="0" y="0" width="1280" height="420" fill="url(#glow-emerald)" />
-    <rect x="0" y="0" width="1280" height="420" fill="url(#glow-cyan)" />
+    <!-- Capas de fondo -->
+    <rect x="0" y="0" width="1600" height="520" fill="url(#bg-base)" />
+    <rect x="0" y="0" width="1600" height="520" fill="url(#geo-grid)" />
+    <rect x="0" y="0" width="1600" height="520" fill="url(#glow-emerald)" />
+    <rect x="0" y="0" width="1600" height="520" fill="url(#glow-mint)" />
+    <rect x="0" y="0" width="1600" height="520" fill="url(#glow-cyan)" />
 
-    <!-- Curvas topográficas cartográficas -->
+    <!-- Curvas topográficas y órbitas cartográficas -->
     <g fill="none" stroke-linecap="round">
-      <path d="M -40 315 C 140 245, 290 365, 480 295 C 660 228, 790 345, 995 280 C 1135 235, 1225 265, 1320 240" stroke="#34D399" stroke-opacity="0.14" stroke-width="1.5" />
-      <path d="M -40 350 C 165 285, 315 395, 515 328 C 700 265, 835 372, 1045 312 C 1165 278, 1245 298, 1320 278" stroke="#34D399" stroke-opacity="0.10" stroke-width="1.2" />
-      <path d="M -30 95 C 160 155, 320 52, 520 105 C 710 156, 865 48, 1085 96 C 1190 120, 1255 98, 1315 84" stroke="#38BDF8" stroke-opacity="0.10" stroke-width="1.2" stroke-dasharray="6 8" />
+      <path d="M -60 406 C 140 330, 320 456, 560 388 C 780 326, 930 438, 1180 370 C 1350 324, 1480 356, 1660 318" stroke="#34D399" stroke-opacity="0.12" stroke-width="1.6" />
+      <path d="M -60 444 C 180 374, 360 486, 610 424 C 830 368, 990 468, 1245 404 C 1405 364, 1515 390, 1660 364" stroke="#10B981" stroke-opacity="0.09" stroke-width="1.2" />
+      <path d="M -40 102 C 190 168, 390 48, 640 106 C 885 162, 1085 44, 1345 96 C 1465 120, 1550 96, 1645 78" stroke="#22D3EE" stroke-opacity="0.10" stroke-width="1.3" stroke-dasharray="7 9" />
     </g>
 
-    <!-- Anillos de radar/brújula decorativos a la derecha -->
-    <g transform="translate(970, 210)" fill="none">
-      <circle r="195" stroke="#34D399" stroke-opacity="0.09" stroke-width="1" />
-      <circle r="145" stroke="#34D399" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 6" />
-      <circle r="92" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2" />
+    <!-- Anillos geoespaciales sutiles en la escena derecha -->
+    <g transform="translate(1058, 336)" fill="none">
+      <circle r="245" stroke="#34D399" stroke-opacity="0.07" stroke-width="1" />
+      <circle r="184" stroke="#22D3EE" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="5 7" />
     </g>
 
-    <!-- Borde sutil interior -->
-    <rect x="1" y="1" width="1278" height="418" rx="23" fill="none" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.5" />
+    <!-- Marco interior -->
+    <rect x="1" y="1" width="1598" height="518" rx="27" fill="none" stroke="url(#border-spectrum)" stroke-width="1.5" />
 
-    <!-- COLUMNA IZQUIERDA: Marca y propuesta de valor -->
-    <g transform="translate(72, 62)">
-      <!-- Emblema + Píldora de versión -->
+    <!-- ===================================================================== -->
+    <!-- COLUMNA IZQUIERDA: IDENTIDAD ECOMAP 4.0.0                             -->
+    <!-- ===================================================================== -->
+    <g transform="translate(76, 52)">
+      <!-- Píldora superior con margen derecho amplio -->
       <g>
-        <rect x="0" y="0" width="356" height="34" rx="17" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.45" stroke-width="1" />
-        <circle cx="19" cy="17" r="4.5" fill="#34D399" />
-        <text x="34" y="21.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#A7F3D0">v4.0.0 · NATIVE RUST + TAURI 2</text>
+        <rect x="0" y="0" width="494" height="36" rx="18" fill="#10B981" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.42" stroke-width="1.1" />
+        <circle cx="20" cy="18" r="5" fill="#34D399" />
+        <circle cx="20" cy="18" r="8.5" fill="#34D399" fill-opacity="0.22" />
+        <text x="38" y="22.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#A7F3D0">ECOSISTEMA MULTIPLATAFORMA · NUEVA GENERACIÓN</text>
       </g>
 
-      <!-- Logo Pin Ecológico + Título EcoMap -->
-      <g transform="translate(0, 62)">
-        <g transform="translate(0, 2)">
-          <rect x="0" y="0" width="68" height="68" rx="18" fill="#168B47" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.5" stroke-width="1.5" />
-          <!-- Pin de mapa estilizado -->
-          <path d="M34 14 C23.5 14 15 22.4 15 32.8 C15 46.5 34 56 34 56 C34 56 53 46.5 53 32.8 C53 22.4 44.5 14 34 14 Z" fill="#10B981" fill-opacity="0.24" stroke="#6EE7B7" stroke-width="2.2" />
-          <!-- Hoja interior -->
-          <path d="M27.5 36.5 C27.5 29.5 33.5 24.5 40.5 24.5 C40.5 31.5 35.5 37.5 28.5 37.5 Z" fill="#6EE7B7" />
-          <path d="M27.5 37.5 L36.5 28.5" stroke="#07110D" stroke-width="1.6" stroke-linecap="round" />
+      <!-- Emblema + Logotipo EcoMap + Insignia 4.0.0 -->
+      <g transform="translate(0, 60)">
+        <!-- Contenedor del emblema -->
+        <rect x="0" y="2" width="96" height="96" rx="24" fill="#0D2920" stroke="url(#accent-spectrum)" stroke-opacity="0.65" stroke-width="1.6" />
+        <circle cx="48" cy="50" r="36" fill="#10B981" fill-opacity="0.08" />
+
+        <!-- Órbita ecológica inspirada en el logo original -->
+        <path d="M 22 44 A 28 28 0 0 1 65 25" fill="none" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round" />
+        <path d="M 73 36 A 28 28 0 0 1 25 68" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.88" />
+
+        <!-- Franja de terreno/mapa -->
+        <path d="M 26 64 Q 48 56 70 64 Q 58 75 48 76 Q 36 75 26 64 Z" fill="#10B981" fill-opacity="0.32" />
+
+        <!-- Pin de geolocalización con hoja interior -->
+        <path d="M 48 23 C 37.5 23 29.5 30.8 29.5 41.2 C 29.5 53.8 48 67.5 48 67.5 C 48 67.5 66.5 53.8 66.5 41.2 C 66.5 30.8 58.5 23 48 23 Z" fill="#10B981" fill-opacity="0.28" stroke="#A7F3D0" stroke-width="2.2" />
+        <path d="M 41 44.5 C 41 37.2 46.8 32 54.5 32 C 54.5 39.2 49.2 45.2 42 45.2 Z" fill="#6EE7B7" />
+        <path d="M 41.5 45 L 50.5 36" stroke="#061A14" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Logotipo tipográfico EcoMap -->
+        <text x="118" y="66" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="78" font-weight="800" letter-spacing="-2.2">
+          <tspan fill="url(#brand-eco)">Eco</tspan><tspan fill="#F8FAFC">Map</tspan>
+        </text>
+
+        <!-- Insignia destacada 4.0.0 -->
+        <g transform="translate(430, 18)">
+          <rect x="0" y="0" width="132" height="48" rx="15" fill="url(#version-fill)" stroke="url(#accent-spectrum)" stroke-width="1.8" />
+          <text x="66" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" letter-spacing="0.6" fill="#F8FAFC">4.0.0</text>
         </g>
 
-        <text x="88" y="48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2" fill="#F8FAFC">Eco<tspan fill="#34D399">Map</tspan></text>
-        <text x="90" y="75" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" letter-spacing="0.4" fill="#94A3B8">A New Generation · Material 3 Expressive</text>
+        <!-- Subtítulo técnico alineado bajo EcoMap 4.0.0 -->
+        <text x="120" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" letter-spacing="1.35" fill="#6EE7B7">TECNOLOGÍA AMBIENTAL · INFRAESTRUCTURA CIUDADANA</text>
       </g>
 
-      <!-- Descripción -->
-      <text x="0" y="182" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500" fill="#E2E8F0">
-        Mapeo ciudadano, reportes ambientales e infraestructura en El Salvador
+      <!-- Propuesta de valor -->
+      <text x="0" y="212" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="23.5" font-weight="600" fill="#F1F5F9">
+        Cartografía digital y reportes geolocalizados en tiempo real
       </text>
-      <text x="0" y="210" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#94A3B8">
-        Ecosistema unificado en tiempo real con Leaflet, Firebase y Cloudinary.
+      <text x="0" y="244" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="400" fill="#94A3B8">
+        Arquitectura compartida para Web, Android y Desktop · Material 3 Expressive
       </text>
 
       <!-- Barra acento -->
-      <rect x="0" y="232" width="140" height="3" rx="1.5" fill="url(#accent-line)" />
+      <rect x="0" y="268" width="210" height="3.5" rx="1.75" fill="url(#accent-spectrum)" />
 
       <!-- Chips de plataformas -->
-      <g transform="translate(0, 254)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">
-        <rect x="0" y="0" width="128" height="34" rx="10" fill="#0F2920" stroke="#34D399" stroke-opacity="0.35" />
-        <circle cx="18" cy="17" r="4" fill="#38BDF8" />
-        <text x="30" y="21.5" fill="#E2E8F0">Web · Netlify</text>
+      <g transform="translate(0, 294)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+        <!-- Web -->
+        <rect x="0" y="0" width="204" height="52" rx="14" fill="#0B221E" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.2" />
+        <circle cx="22" cy="26" r="5" fill="#22D3EE" />
+        <text x="37" y="23" font-size="14" font-weight="700" fill="#F8FAFC">Web</text>
+        <text x="37" y="40" font-size="12" font-weight="500" fill="#94A3B8">React 18 · Netlify</text>
 
-        <rect x="142" y="0" width="154" height="34" rx="10" fill="#0F2920" stroke="#34D399" stroke-opacity="0.35" />
-        <circle cx="160" cy="17" r="4" fill="#3DDC84" />
-        <text x="172" y="21.5" fill="#E2E8F0">Android · Capacitor</text>
+        <!-- Android -->
+        <rect x="218" y="0" width="222" height="52" rx="14" fill="#0B221E" stroke="#3DDC84" stroke-opacity="0.45" stroke-width="1.2" />
+        <circle cx="240" cy="26" r="5" fill="#3DDC84" />
+        <text x="255" y="23" font-size="14" font-weight="700" fill="#F8FAFC">Android</text>
+        <text x="255" y="40" font-size="12" font-weight="500" fill="#94A3B8">Capacitor 8 · Firebase</text>
 
-        <rect x="310" y="0" width="210" height="34" rx="10" fill="#0F2920" stroke="#34D399" stroke-opacity="0.55" />
-        <circle cx="328" cy="17" r="4" fill="#F97316" />
-        <text x="340" y="21.5" fill="#F8FAFC">Windows · Rust + Tauri 2</text>
+        <!-- Desktop -->
+        <rect x="454" y="0" width="216" height="52" rx="14" fill="#0D2921" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.4" />
+        <circle cx="476" cy="26" r="5" fill="#34D399" />
+        <text x="491" y="23" font-size="14" font-weight="700" fill="#FFFFFF">Desktop</text>
+        <text x="491" y="40" font-size="12" font-weight="500" fill="#A7F3D0">Rust · Tauri 2 · Win</text>
+      </g>
+
+      <!-- Línea base de servicios compartidos -->
+      <g transform="translate(0, 384)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600" fill="#94A3B8">
+        <circle cx="5" cy="-4.5" r="3.2" fill="#10B981" />
+        <text x="17" y="0">OpenStreetMap</text>
+        <circle cx="144" cy="-4.5" r="2.2" fill="#475569" />
+        <text x="157" y="0">Firebase Auth &amp; Firestore</text>
+        <circle cx="348" cy="-4.5" r="2.2" fill="#475569" />
+        <text x="361" y="0">Cloudinary</text>
+        <circle cx="456" cy="-4.5" r="2.2" fill="#475569" />
+        <text x="469" y="0">OAuth PKCE &amp; Push</text>
       </g>
     </g>
 
-    <!-- COLUMNA DERECHA: Diagrama de conectividad multiplataforma -->
-    <g transform="translate(760, 56)">
-      <!-- Líneas de conexión hacia los 3 destinos -->
-      <path d="M 110 154 C 165 154, 175 68, 224 68" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 4" />
-      <path d="M 110 154 L 224 154" fill="none" stroke="#34D399" stroke-opacity="0.7" stroke-width="2.2" />
-      <path d="M 110 154 C 165 154, 175 240, 224 240" fill="none" stroke="#3DDC84" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 4" />
+    <!-- ===================================================================== -->
+    <!-- COLUMNA DERECHA: ESCENA CARTOGRÁFICA + ARQUITECTURA MULTIPLATAFORMA   -->
+    <!-- ===================================================================== -->
+    <g>
+      <!-- Plano cartográfico isométrico digital -->
+      <g>
+        <!-- Sombra suave del plano -->
+        <polygon points="1032,238 1300,318 1070,498 802,418" fill="#020706" fill-opacity="0.65" />
+        <!-- Superficie del mapa -->
+        <polygon points="1032,226 1296,306 1070,484 806,404" fill="url(#surface-map)" stroke="url(#border-spectrum)" stroke-width="1.6" />
 
-      <!-- Puntos de unión -->
-      <circle cx="224" cy="68" r="4.5" fill="#38BDF8" />
-      <circle cx="224" cy="154" r="4.5" fill="#34D399" />
-      <circle cx="224" cy="240" r="4.5" fill="#3DDC84" />
+        <!-- Contenido interno del mapa recortado -->
+        <g clip-path="url(#map-plane-clip)">
+          <rect x="780" y="204" width="540" height="310" fill="url(#iso-lines)" />
+          <!-- Trazado fluvial / costero en cyan -->
+          <path d="M 810 388 C 895 362, 965 408, 1060 382 C 1150 358, 1215 384, 1295 348" fill="none" stroke="#22D3EE" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round" />
+          <!-- Rutas de infraestructura en esmeralda -->
+          <path d="M 870 314 L 1185 412" fill="none" stroke="#34D399" stroke-opacity="0.32" stroke-width="2.2" />
+          <path d="M 945 266 L 1098 466" fill="none" stroke="#6EE7B7" stroke-opacity="0.22" stroke-width="1.8" stroke-dasharray="5 5" />
+          <path d="M 840 356 L 1225 322" fill="none" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.6" />
+        </g>
 
-      <!-- Nodo central: Ecosistema / Mapa -->
-      <rect x="0" y="96" width="114" height="116" rx="20" fill="url(#card-surface)" stroke="#34D399" stroke-opacity="0.5" stroke-width="1.5" />
-      <circle cx="57" cy="140" r="22" fill="#10B981" fill-opacity="0.16" stroke="#6EE7B7" stroke-width="1.6" />
-      <path d="M57 126 C51 126 46.5 130.5 46.5 136.5 C46.5 144.5 57 153 57 153 C57 153 67.5 144.5 67.5 136.5 C67.5 130.5 63 126 57 126 Z" fill="#34D399" fill-opacity="0.35" stroke="#6EE7B7" stroke-width="1.5" />
-      <circle cx="57" cy="136.5" r="3" fill="#A7F3D0" />
-      <text x="57" y="180" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">EcoMap Core</text>
-      <text x="57" y="197" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#94A3B8">OSM · Firebase</text>
+        <!-- Marcadores geoespaciales activos sobre el mapa (todos visibles) -->
+        <!-- Marcador 1 (Cyan) -->
+        <g transform="translate(924, 376)">
+          <ellipse cx="0" cy="0" rx="22" ry="12" fill="none" stroke="#22D3EE" stroke-opacity="0.48" stroke-width="1.3" />
+          <ellipse cx="0" cy="0" rx="10" ry="5.5" fill="#22D3EE" fill-opacity="0.26" />
+          <path d="M 0 -26 C -7 -26 -12.5 -20.5 -12.5 -13.5 C -12.5 -5 0 1 0 1 C 0 1 12.5 -5 12.5 -13.5 C 12.5 -20.5 7 -26 0 -26 Z" fill="#0891B2" stroke="#67E8F9" stroke-width="1.7" />
+          <circle cx="0" cy="-14" r="3.8" fill="#ECFEFF" />
+        </g>
 
-      <!-- Tarjeta destino 1: Web -->
-      <g transform="translate(228, 32)">
-        <rect x="0" y="0" width="228" height="72" rx="16" fill="url(#card-surface)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2" />
-        <rect x="14" y="18" width="36" height="36" rx="10" fill="#0EA5E9" fill-opacity="0.16" />
-        <circle cx="32" cy="36" r="10" fill="none" stroke="#38BDF8" stroke-width="1.8" />
-        <ellipse cx="32" cy="36" rx="4.5" ry="10" fill="none" stroke="#38BDF8" stroke-width="1.4" />
-        <line x1="22" y1="36" x2="42" y2="36" stroke="#38BDF8" stroke-width="1.4" />
-        <text x="64" y="33" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">EcoMap Web</text>
-        <text x="64" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94A3B8">React 18 · Netlify · Functions</text>
+        <!-- Marcador 2 (Esmeralda) -->
+        <g transform="translate(1078, 414)">
+          <ellipse cx="0" cy="0" rx="26" ry="14" fill="none" stroke="#34D399" stroke-opacity="0.52" stroke-width="1.4" />
+          <ellipse cx="0" cy="0" rx="12" ry="6.5" fill="#34D399" fill-opacity="0.28" />
+          <path d="M 0 -28 C -7.5 -28 -13.5 -22 -13.5 -14.5 C -13.5 -5.5 0 1 0 1 C 0 1 13.5 -5.5 13.5 -14.5 C 13.5 -22 7.5 -28 0 -28 Z" fill="#059669" stroke="#A7F3D0" stroke-width="1.8" />
+          <circle cx="0" cy="-15" r="4" fill="#ECFDF5" />
+        </g>
+
+        <!-- Marcador 3 (Menta) -->
+        <g transform="translate(1134, 330)">
+          <ellipse cx="0" cy="0" rx="18" ry="9.5" fill="none" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.2" />
+          <circle cx="0" cy="0" r="4.5" fill="#6EE7B7" />
+        </g>
       </g>
 
-      <!-- Tarjeta destino 2: Windows Desktop (Destacada) -->
-      <g transform="translate(228, 118)">
-        <rect x="0" y="0" width="228" height="72" rx="16" fill="url(#card-surface)" stroke="#34D399" stroke-opacity="0.85" stroke-width="1.8" />
-        <rect x="14" y="18" width="36" height="36" rx="10" fill="#10B981" fill-opacity="0.2" />
-        <rect x="22" y="25" width="20" height="15" rx="2.5" fill="none" stroke="#6EE7B7" stroke-width="1.8" />
-        <line x1="27" y1="44" x2="37" y2="44" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="32" y1="40" x2="32" y2="44" stroke="#6EE7B7" stroke-width="1.8" />
-        <text x="64" y="33" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">EcoMap Desktop</text>
-        <text x="64" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#A7F3D0">Rust + Tauri 2 · MSI / NSIS</text>
+      <!-- Enlace vertical de telemetría entre el plano cartográfico y EcoMap Core -->
+      <line x1="924" y1="274" x2="924" y2="340" stroke="#34D399" stroke-opacity="0.5" stroke-width="1.8" stroke-dasharray="4 4" />
+      <circle cx="924" cy="274" r="4" fill="#34D399" />
+
+      <!-- Líneas de datos curvas desde EcoMap Core hacia las 3 plataformas -->
+      <g fill="none" stroke-linecap="round">
+        <!-- Conexión Web -->
+        <path d="M 1034 186 C 1096 186, 1084 118, 1148 118" stroke="#22D3EE" stroke-opacity="0.74" stroke-width="2.4" />
+        <!-- Conexión Desktop -->
+        <path d="M 1034 214 C 1106 214, 1110 260, 1178 260" stroke="#34D399" stroke-opacity="0.88" stroke-width="2.6" />
+        <!-- Conexión Android -->
+        <path d="M 1034 242 C 1098 242, 1086 402, 1148 402" stroke="#3DDC84" stroke-opacity="0.74" stroke-width="2.4" />
       </g>
 
-      <!-- Tarjeta destino 3: Android -->
-      <g transform="translate(228, 204)">
-        <rect x="0" y="0" width="228" height="72" rx="16" fill="url(#card-surface)" stroke="#3DDC84" stroke-opacity="0.45" stroke-width="1.2" />
-        <rect x="14" y="18" width="36" height="36" rx="10" fill="#3DDC84" fill-opacity="0.16" />
-        <rect x="25" y="24" width="14" height="24" rx="3" fill="none" stroke="#3DDC84" stroke-width="1.8" />
-        <circle cx="32" cy="43" r="1.4" fill="#3DDC84" />
-        <text x="64" y="33" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">EcoMap Android</text>
-        <text x="64" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94A3B8">Capacitor 8 · Cámara · Push</text>
+      <!-- Puntos luminosos en las conexiones -->
+      <circle cx="1034" cy="186" r="4.5" fill="#22D3EE" />
+      <circle cx="1148" cy="118" r="5" fill="#22D3EE" />
+      <circle cx="1034" cy="214" r="5" fill="#34D399" />
+      <circle cx="1178" cy="260" r="5.5" fill="#6EE7B7" />
+      <circle cx="1034" cy="242" r="4.5" fill="#3DDC84" />
+      <circle cx="1148" cy="402" r="5" fill="#3DDC84" />
+
+      <!-- Nodo Central: EcoMap Core (elevado sobre el mapa con holgura interior) -->
+      <g transform="translate(816, 152)">
+        <rect x="0" y="0" width="218" height="122" rx="22" fill="url(#surface-core)" stroke="url(#accent-spectrum)" stroke-width="1.8" />
+        <!-- Icono de red / núcleo geoespacial -->
+        <circle cx="38" cy="41" r="19" fill="#10B981" fill-opacity="0.16" stroke="#6EE7B7" stroke-opacity="0.65" stroke-width="1.4" />
+        <circle cx="38" cy="41" r="5.8" fill="#34D399" />
+        <circle cx="38" cy="28" r="2.5" fill="#22D3EE" />
+        <circle cx="49" cy="48" r="2.5" fill="#6EE7B7" />
+        <circle cx="27" cy="48" r="2.5" fill="#6EE7B7" />
+        <line x1="38" y1="35.2" x2="38" y2="30.5" stroke="#22D3EE" stroke-width="1.3" />
+        <line x1="43" y1="44" x2="47" y2="46.6" stroke="#6EE7B7" stroke-width="1.3" />
+        <line x1="33" y1="44" x2="29" y2="46.6" stroke="#6EE7B7" stroke-width="1.3" />
+
+        <text x="68" y="38" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#6EE7B7">NÚCLEO</text>
+        <text x="68" y="57" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF">EcoMap Core</text>
+
+        <line x1="18" y1="74" x2="200" y2="74" stroke="#34D399" stroke-opacity="0.22" stroke-width="1" />
+        <text x="18" y="94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#CBD5E1">OSM · Firebase · Real-Time</text>
+        <text x="18" y="110" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#94A3B8">Servicios compartidos v4.0.0</text>
+      </g>
+
+      <!-- Tarjeta 1: EcoMap Web -->
+      <g transform="translate(1152, 64)">
+        <rect x="0" y="0" width="372" height="108" rx="20" fill="url(#surface-card)" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.4" />
+        <rect x="18" y="24" width="58" height="58" rx="16" fill="#0EA5E9" fill-opacity="0.16" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.2" />
+        <!-- Icono Globo Web -->
+        <circle cx="47" cy="53" r="14" fill="none" stroke="#38BDF8" stroke-width="2" />
+        <ellipse cx="47" cy="53" rx="6.5" ry="14" fill="none" stroke="#38BDF8" stroke-width="1.5" />
+        <line x1="33" y1="53" x2="61" y2="53" stroke="#38BDF8" stroke-width="1.5" />
+
+        <text x="92" y="45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">EcoMap Web</text>
+        <text x="92" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="500" fill="#94A3B8">React 18 · Netlify · Functions</text>
+        <rect x="296" y="24" width="58" height="24" rx="8" fill="#0EA5E9" fill-opacity="0.18" stroke="#22D3EE" stroke-opacity="0.45" />
+        <text x="325" y="40" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#67E8F9">WEB</text>
+      </g>
+
+      <!-- Tarjeta 2: EcoMap Desktop (Avanzada en el arco) -->
+      <g transform="translate(1182, 206)">
+        <rect x="0" y="0" width="372" height="108" rx="20" fill="url(#surface-card)" stroke="#34D399" stroke-opacity="0.85" stroke-width="1.8" />
+        <rect x="18" y="24" width="58" height="58" rx="16" fill="#10B981" fill-opacity="0.20" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2" />
+        <!-- Icono Desktop -->
+        <rect x="31" y="38" width="32" height="22" rx="4" fill="none" stroke="#6EE7B7" stroke-width="2" />
+        <line x1="39" y1="67" x2="55" y2="67" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" />
+        <line x1="47" y1="60" x2="47" y2="67" stroke="#6EE7B7" stroke-width="2" />
+
+        <text x="92" y="45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">EcoMap Desktop</text>
+        <text x="92" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="500" fill="#A7F3D0">Rust · Tauri 2 · Windows</text>
+        <rect x="284" y="24" width="70" height="24" rx="8" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.55" />
+        <text x="319" y="40" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#A7F3D0">NATIVO</text>
+      </g>
+
+      <!-- Tarjeta 3: EcoMap Android -->
+      <g transform="translate(1152, 348)">
+        <rect x="0" y="0" width="372" height="108" rx="20" fill="url(#surface-card)" stroke="#3DDC84" stroke-opacity="0.55" stroke-width="1.4" />
+        <rect x="18" y="24" width="58" height="58" rx="16" fill="#3DDC84" fill-opacity="0.16" stroke="#3DDC84" stroke-opacity="0.38" stroke-width="1.2" />
+        <!-- Icono Móvil Android -->
+        <rect x="36" y="34" width="22" height="36" rx="5" fill="none" stroke="#3DDC84" stroke-width="2" />
+        <line x1="43" y1="39" x2="51" y2="39" stroke="#3DDC84" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="47" cy="63" r="1.8" fill="#3DDC84" />
+
+        <text x="92" y="45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">EcoMap Android</text>
+        <text x="92" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="500" fill="#94A3B8">Capacitor 8 · Cámara · Push</text>
+        <rect x="296" y="24" width="58" height="24" rx="8" fill="#3DDC84" fill-opacity="0.18" stroke="#3DDC84" stroke-opacity="0.45" />
+        <text x="325" y="40" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#86EFAC">APK</text>
       </g>
     </g>
   </g>
