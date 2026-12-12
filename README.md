@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/ecomap-4.0-banner.svg" alt="EcoMap 4.0.0 — Plataforma ciudadana de mapeo ambiental e infraestructura con Web, Android y Windows Desktop en Rust y Tauri 2." width="100%" />
+  <img src="docs/assets/ecomap-4.0-banner.svg" alt="EcoMap 4.0.0 — Ecosistema multiplataforma de tecnología ambiental e infraestructura ciudadana para Web, Android y Desktop." width="100%" />
 
   <h1>EcoMap 4.0.0</h1>
   <p><strong>Mapeo ciudadano para cuidar el entorno de El Salvador — ahora en Web, Android y Windows Desktop nativo.</strong></p>
