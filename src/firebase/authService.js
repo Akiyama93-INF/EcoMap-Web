@@ -1,6 +1,7 @@
-// firebase/authService.js — v3.4.4
+// firebase/authService.js — v4.0.0
 // Login Google:
-//   - APK/Capacitor: usa @codetrix-studio/capacitor-google-auth (nativo, sin salir a Chrome)
+//   - APK/Capacitor: usa @capgo/capacitor-social-login vía ../native/googleAuthAdapter
+//   - Desktop (Tauri): navegador externo + loopback + PKCE en Rust
 //   - Web: usa signInWithPopup (flujo normal de Firebase)
 
 import {
@@ -57,35 +58,21 @@ const authService = {
   async loginWithGoogle() {
     if (isCapacitorNative()) {
       try {
-        // Importación dinámica para no romper el build web
-        const { GoogleAuth } = await import('@codetrix-studio/capacitor-google-auth')
-
-        // Inicializar el plugin con el clientId web
-        await GoogleAuth.initialize({
-          clientId: '424454747908-cbv62dro9sc6vqku3ijkd90cb3o1667d.apps.googleusercontent.com',
-          scopes: ['profile', 'email'],
-          grantOfflineAccess: true,
-        })
-
-        const googleUser = await GoogleAuth.signIn()
+        // Importación dinámica para no romper el build web ni desktop
+        const { default: nativeGoogleAuth } = await import('../native/googleAuthAdapter')
+        const idToken = await nativeGoogleAuth.signIn()
+        if (idToken === null) return null // usuario canceló el selector
 
         // Construir credencial de Firebase con el idToken del plugin
-        const credential = GoogleAuthProvider.credential(
-          googleUser.authentication.idToken
-        )
+        const credential = GoogleAuthProvider.credential(idToken)
 
         const { user } = await signInWithCredential(auth, credential)
         await this._upsertGoogleUser(user)
         return user
       } catch (error) {
-        if (
-          error.message?.includes('cancelled') ||
-          error.message?.includes('canceled') ||
-          error.message?.includes('dismiss')
-        ) {
-          return null // usuario canceló el selector
-        }
-        throw new Error(this._traducirError(error.code) ?? error.message)
+        throw new Error(error.code?.startsWith('auth/')
+          ? this._traducirError(error.code)
+          : error.message || 'No se pudo iniciar sesión con Google.')
       }
     }
 
@@ -163,8 +150,8 @@ const authService = {
       // Cerrar sesión también en el plugin nativo si está en APK
       if (isCapacitorNative()) {
         try {
-          const { GoogleAuth } = await import('@codetrix-studio/capacitor-google-auth')
-          await GoogleAuth.signOut()
+          const { default: nativeGoogleAuth } = await import('../native/googleAuthAdapter')
+          await nativeGoogleAuth.signOut()
         } catch (_) {
           // Si el plugin no estaba inicializado, ignorar
         }

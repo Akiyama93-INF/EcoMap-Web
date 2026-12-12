@@ -12,10 +12,18 @@
       "androidSplashResourceName": "splash",
       "showSpinner": false
     },
-    "GoogleAuth": {
-      "scopes": ["profile", "email"],
-      "serverClientId": "424454747908-cbv62dro9sc6vqku3ijkd90cb3o1667d.apps.googleusercontent.com",
-      "forceCodeForRefreshToken": true
+    "SocialLogin": {
+      "providers": {
+        "google": true,
+        "facebook": false,
+        "apple": false,
+        "twitter": false,
+        "telegram": false,
+        "linkedin": false,
+        "tiktok": false,
+        "oauth2": false
+      },
+      "logLevel": 1
     }
   }
 }
